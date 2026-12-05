@@ -1,0 +1,43 @@
+---
+// une icône de techno en gris qui reprend sa couleur au survol du parent
+
+interface Props {
+  icon: string;
+  size?: number;
+  colored?: boolean;
+}
+
+const { icon, size = 32, colored = false } = Astro.props;
+---
+
+<span class:list={['tech-icon', { colored }]} style={`--size:${size}px`}>
+  <img src={`/icons/${icon}.svg`} alt="" width={size} height={size} loading="lazy" decoding="async" />
+</span>
+
+<style>
+  .tech-icon {
+    flex: none;
+    width: var(--size);
+    height: var(--size);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  /* les icônes ont des coins très arrondis alors on les recadre */
+  img {
+    width: 100%;
+    height: 100%;
+    transform: scale(1.18);
+    filter: grayscale(1);
+    opacity: var(--icon-opacity);
+    transition:
+      filter 0.3s,
+      opacity 0.3s;
+  }
+
+  .colored img {
+    filter: none;
+    opacity: 1;
+  }
+</style>

@@ -1,0 +1,64 @@
+/* palette marine et bleu vif avec son thème sombre */
+:root {
+  --bg: #f7f7f5;
+  --ink: #1f273a;
+  --ink-2: #4b5563;
+  --ink-3: #5f6877;
+  --rule: #e2e2dc;
+  --rule-2: #ecece7;
+  --surface: #e9ecfb;
+  --thumb: #efeee9;
+  --top: #fff;
+
+  --accent: #455ce9;
+  --on-accent: #fff;
+  --highlight: #dde3fb;
+
+  --btn: #455ce9;
+  --btn-ink: #fff;
+  --btn-hover: #3449c9;
+  --btn-shadow: #1f273a;
+  --btn-2: #fff;
+  --btn-2-border: #1f273a;
+
+  --navy: #1f273a;
+  --navy-ink: #fff;
+  --navy-ink-2: #c8cedc;
+  --navy-accent: #a9b4f7;
+  --navy-rule: #3a4560;
+  --navy-field: #2a3349;
+
+  --icon-opacity: 0.6;
+  --radius: 4px;
+  --radius-btn: 10px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #12151f;
+  --ink: #edeff5;
+  --ink-2: #a9b0c2;
+  --ink-3: #8d95a8;
+  --rule: #2a3145;
+  --rule-2: #222838;
+  --surface: #1a2030;
+  --thumb: #1a2030;
+  --top: #12151f;
+
+  --accent: #a9b4f7;
+  --on-accent: #12151f;
+  --highlight: rgb(69 92 233 / 0.38);
+
+  --btn: #455ce9;
+  --btn-ink: #fff;
+  --btn-hover: #5a70f0;
+  --btn-shadow: #a9b4f7;
+  --btn-2: #1a2030;
+  --btn-2-border: #a9b0c2;
+
+  --icon-opacity: 0.75;
+
+  color-scheme: dark;
+}

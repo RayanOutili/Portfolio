@@ -1,0 +1,218 @@
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 Poppins, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* aucun contour après un clic à la souris */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.wrap {
+  max-width: 1208px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* le surligneur pose un trait épais sous les mots */
+.hl {
+  background: linear-gradient(var(--highlight), var(--highlight)) no-repeat 0 100% / 100% 45%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.06em;
+}
+
+.btn,
+.btn-2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-btn);
+  font: 500 15px/1.3 Poppins, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+
+.btn {
+  border: 0;
+  background: var(--btn);
+  color: var(--btn-ink);
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+}
+
+.btn-2 {
+  border: 1.5px solid var(--btn-2-border);
+  background: var(--btn-2);
+  color: var(--ink);
+}
+
+/* le bouton remonte avec une ombre dure puis s'écrase au clic */
+.btn:hover,
+.btn-2:hover {
+  translate: 0 -2px;
+  box-shadow: 0 4px 0 var(--btn-shadow);
+}
+
+.btn:active,
+.btn-2:active {
+  translate: 0 2px;
+  box-shadow: 0 0 0 var(--btn-shadow);
+  transition-duration: 0.06s;
+}
+
+.link-2 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 calc(100% - 9px) / 100% 2px;
+  transition: color 0.2s;
+}
+
+.link-2:hover {
+  color: var(--accent);
+}
+
+.tags {
+  font-weight: 500;
+  font-size: 13px;
+  margin-top: 28px;
+}
+
+.section {
+  padding-top: 160px;
+  scroll-margin-top: 72px;
+}
+
+/* chaque lettre monte depuis un masque qui coupe ce qui dépasse */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.letter {
+  display: inline-block;
+}
+
+/* l'accueil reste caché le temps que la séquence démarre */
+.preload [data-intro] {
+  visibility: hidden;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (max-width: 599px) {
+  body {
+    font-size: 16px;
+  }
+
+  .section {
+    padding-top: 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .btn:hover,
+  .btn-2:hover,
+  .btn:active,
+  .btn-2:active {
+    translate: none;
+  }
+}

@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="theme-color" content="#1f273a" />
+    <script is:inline>
+      {
+        // on applique le thème avant le premier rendu pour éviter un flash
+        const root = document.documentElement;
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('preload');
+          // filet de sécurité si le script principal ne charge pas
+          setTimeout(() => root.classList.remove('preload'), 2500);
+        }
+      }
+    </script>
+  </head>
+  <body id="top">
+    <slot />
+  </body>
+</html>

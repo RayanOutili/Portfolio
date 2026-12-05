@@ -1,0 +1,61 @@
+---
+// le numéro de section puis son titre avec une phrase à droite si besoin
+
+interface Props {
+  n: number;
+  title: string;
+  aside?: string;
+}
+
+const { n, title, aside } = Astro.props;
+---
+
+<div class="heading">
+  <div>
+    <p class="n">{n}</p>
+    <h2>{title}</h2>
+  </div>
+  {aside && <p class="aside">{aside}</p>}
+</div>
+
+<style>
+  .heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+
+  .n {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  h2 {
+    margin-top: 12px;
+    font-weight: 600;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .aside {
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+
+  @media (max-width: 599px) {
+    .heading {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 40px;
+    }
+  }
+</style>
