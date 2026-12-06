@@ -1,0 +1,97 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { timeline } from '../data/about';
+---
+
+<section id="apropos" class="section" data-nav-section="apropos">
+  <div class="wrap">
+    <SectionHeading n={1} title="À propos" />
+    <div class="about">
+      <div class="text">
+        <p>
+          Étudiant ingénieur logiciel, je m’intéresse surtout à la <span class="hl">conception d’architecture</span>,
+          avec les services REST, les microservices et la communication asynchrone.
+        </p>
+        <p>
+          Après un BUT Informatique terminé <span class="hl">major de promotion</span>, j’ai rejoint Polytech Nice
+          Sophia en alternance chez PRO BTP, où je conçois des services Spring Boot. J’ai aussi travaillé sur une
+          plateforme de provisioning télécom chez Monaco Telecom.
+        </p>
+        <p>
+          En dernière année, je suis la spécialité Sustainable Software Engineering et, en parallèle, un double diplôme
+          en management (Master MAE) à l’IAE Nice.
+        </p>
+      </div>
+      <ol class="timeline">
+        {
+          timeline.map((step) => (
+            <li>
+              <p class="years">{step.years}</p>
+              <h3>{step.title}</h3>
+              <p>
+                {step.detail}
+                {step.highlight && (
+                  <>
+                    {' '}
+                    <span class="hl">{step.highlight}</span>.
+                  </>
+                )}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 96px;
+  }
+
+  .text p {
+    max-width: 440px;
+    margin-bottom: 22px;
+    color: var(--ink-2);
+  }
+
+  .timeline li {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .timeline li:last-child {
+    border: 0;
+  }
+
+  .years {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  h3 {
+    margin-top: 2px;
+    font-weight: 600;
+    font-size: 17px;
+  }
+
+  .timeline li > p:last-child {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 899px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+</style>
