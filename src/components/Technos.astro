@@ -1,0 +1,91 @@
+---
+import TechIcon from './TechIcon.astro';
+import { technos } from '../data/site';
+---
+
+<div class="wrap technos">
+  <p class="label">Technos</p>
+  <ul>
+    {
+      technos.map((tech) => (
+        <li data-tech>
+          <TechIcon icon={tech.icon} size={40} />
+          <span>{tech.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .technos {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding-bottom: 16px;
+  }
+
+  .label {
+    padding-right: 32px;
+    border-right: 2px solid var(--rule);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 2.2;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 36px;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 44px;
+    font-size: 12px;
+    color: var(--ink-2);
+    cursor: default;
+  }
+
+  li span {
+    transition: color 0.25s;
+  }
+
+  /* au survol ou au toucher l'icône reprend sa couleur et monte */
+  li:hover :global(.tech-icon),
+  li.on :global(.tech-icon) {
+    transform: translateY(-4px);
+  }
+
+  li:hover :global(img),
+  li.on :global(img) {
+    filter: none;
+    opacity: 1;
+  }
+
+  li:hover span,
+  li.on span {
+    color: var(--accent);
+  }
+
+  @media (max-width: 599px) {
+    .technos {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .label {
+      padding: 0;
+      border: 0;
+      line-height: 1.4;
+    }
+
+    ul {
+      gap: 16px 22px;
+    }
+  }
+</style>

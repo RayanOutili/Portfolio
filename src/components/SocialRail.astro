@@ -1,0 +1,48 @@
+---
+// le rail social fixe de l'ancien site sans le trait vertical
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<div class="rail">
+  <a href={site.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a>
+  <a href={site.github} aria-label="GitHub"><Icon name="github" /></a>
+</div>
+
+<style>
+  .rail {
+    position: fixed;
+    top: 120px;
+    left: 34px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: opacity 0.3s;
+  }
+
+  /* le rail s'efface quand le bloc contact passe dessous */
+  :global(.on-contact) .rail {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--ink-2);
+    transition: color 0.2s;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 1319px) {
+    .rail {
+      display: none;
+    }
+  }
+</style>

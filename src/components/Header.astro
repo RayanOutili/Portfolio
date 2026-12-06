@@ -1,0 +1,235 @@
+---
+import Icon from './Icon.astro';
+import { navLinks, site } from '../data/site';
+---
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">{site.name}</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={`#${link.id}`} data-nav-link={link.id}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <span class="nav-indicator" aria-hidden="true"></span>
+    </nav>
+    <div class="actions">
+      <button class="square theme-toggle" type="button" aria-label="Passer en mode sombre" aria-pressed="false">
+        <Icon name="moon" class="moon" />
+        <Icon name="sun" class="sun" />
+      </button>
+      <a class="btn cv" href={site.cv} download>Télécharger le CV</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+    </div>
+  </div>
+  <div id="menu-panel" class="panel" hidden>
+    {
+      navLinks.map((link) => (
+        <a href={`#${link.id}`} data-nav-link={link.id}>
+          {link.label}
+        </a>
+      ))
+    }
+    <a class="btn" href={site.cv} download>Télécharger le CV</a>
+  </div>
+</header>
+
+<style>
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--top);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .top-in {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 72px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.008em;
+    text-decoration: none;
+  }
+
+  .nav {
+    position: relative;
+    margin-left: auto;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 28px;
+  }
+
+  .nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  .nav a:hover,
+  .nav a[aria-current='true'] {
+    color: var(--ink);
+  }
+
+  /* le soulignement glisse vers la section qu'on lit */
+  .nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition:
+      transform 0.5s var(--ease-out),
+      width 0.5s var(--ease-out),
+      opacity 0.3s;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* un carré visible de 36 px dans une cible de 44 px */
+  .square {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .square::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    background: var(--btn-2);
+    transition: border-color 0.2s;
+  }
+
+  .square:hover::before {
+    border-color: var(--accent);
+  }
+
+  .square :global(svg) {
+    position: relative;
+  }
+
+  .theme-toggle :global(.sun),
+  :global([data-theme='dark']) .theme-toggle :global(.moon) {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .theme-toggle :global(.sun) {
+    display: block;
+  }
+
+  /* le bouton du cv reste noir pour ne pas mettre du bleu partout */
+  .cv {
+    position: relative;
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+    --btn: #0e1116;
+    --btn-hover: #2a2f38;
+    --btn-shadow: var(--accent);
+  }
+
+  :global([data-theme='dark']) .cv {
+    --btn: #455ce9;
+    --btn-hover: #5a70f0;
+  }
+
+  .cv::after {
+    content: '';
+    position: absolute;
+    inset: -2px 0;
+  }
+
+  .menu-toggle {
+    display: none;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    background: var(--btn-2);
+    color: var(--ink);
+    font: 500 15px Poppins, sans-serif;
+    cursor: pointer;
+  }
+
+  .panel {
+    padding: 8px 24px 24px;
+    border-top: 1px solid var(--rule);
+    background: var(--top);
+  }
+
+  .panel a:not(.btn) {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-weight: 500;
+    font-size: 18px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-2);
+  }
+
+  .panel a[aria-current='true'] {
+    color: var(--accent);
+  }
+
+  .panel .btn {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 899px) {
+    .cv {
+      display: none;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .nav {
+      display: none;
+    }
+
+    .actions {
+      margin-left: auto;
+    }
+
+    .menu-toggle {
+      display: block;
+    }
+  }
+</style>

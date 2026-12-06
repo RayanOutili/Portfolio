@@ -1,0 +1,219 @@
+---
+import { Image } from 'astro:assets';
+import ecrans from '../assets/projects/atlas/ecrans.png';
+import { now, site } from '../data/site';
+---
+
+<section class="hero" data-nav-section="">
+  <div class="wrap hero-in">
+    <div>
+      <p class="availability" data-intro>
+        Disponible en CDI dès <span class="hl">septembre 2027</span>, à Nice, Sophia Antipolis ou Monaco.
+      </p>
+      <h1 class="name" data-intro data-split>{site.name}</h1>
+      <p class="subtitle" data-intro>
+        <span class="plate">Back-end</span>, API et architecture logicielle.
+      </p>
+      <p class="lead" data-intro>
+        Étudiant ingénieur logiciel à Polytech Nice Sophia, en alternance chez PRO BTP, et en double diplôme de
+        management (MAE) à l’IAE Nice. Je conçois des <span class="hl">services REST</span> et des <span class="hl">microservices</span>.
+      </p>
+      <div class="actions" data-intro>
+        <a class="btn" href="#experiences">Voir mes expériences</a>
+        <a class="btn-2" href="#contact">Me contacter</a>
+      </div>
+      <p class="links" data-intro>
+        <a href={site.linkedin}>LinkedIn</a>
+        <a href={site.github}>GitHub</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+
+    <aside class="now" aria-labelledby="now-title" data-intro>
+      <h2 id="now-title">En ce moment</h2>
+      {
+        now.map((item) => (
+          <div class:list={['now-item', { 'with-thumb': item.thumb }]}>
+            {item.thumb && <Image src={ecrans} alt="" width={144} height={80} />}
+            <div>
+              <p class="when">{item.when}</p>
+              <p class="title">{item.title}</p>
+              <p class="detail">{item.detail}</p>
+            </div>
+          </div>
+        ))
+      }
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 88px 0 104px;
+  }
+
+  .hero-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 88px;
+    align-items: start;
+  }
+
+  .availability {
+    margin-bottom: 20px;
+    font-weight: 500;
+    font-size: 16px;
+  }
+
+  .name {
+    margin-left: -0.04em;
+    font-weight: 600;
+    font-size: clamp(56px, 8.4vw, 104px);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .subtitle {
+    margin-top: 18px;
+    font-weight: 500;
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--ink-2);
+  }
+
+  /* l'aplat derrière back-end se déroule au chargement */
+  .plate {
+    padding: 0 0.2em 0.04em;
+    background: linear-gradient(var(--highlight), var(--highlight)) no-repeat 0 0 / 100% 100%;
+    color: var(--ink);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .lead {
+    max-width: 620px;
+    margin-top: 24px;
+    font-size: 18px;
+    color: var(--ink-2);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin-top: 20px;
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+
+  /* la carte marine reste marine dans les deux thèmes */
+  .now {
+    margin-top: 40px;
+    padding: 28px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: var(--navy-ink);
+    box-shadow: 0 24px 48px rgb(31 39 58 / 0.18);
+  }
+
+  :global([data-theme='dark']) .now {
+    border: 1px solid var(--rule);
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.35);
+  }
+
+  .now h2 {
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  .now-item {
+    padding: 18px 0;
+    border-top: 1px solid #2f3850;
+  }
+
+  .now h2 + .now-item {
+    border-top: 0;
+  }
+
+  .now-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .with-thumb {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .with-thumb img {
+    flex: none;
+    width: 72px;
+    height: 40px;
+    margin-top: 4px;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+
+  .when {
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--navy-accent);
+  }
+
+  .title {
+    margin-top: 2px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .detail {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--navy-ink-2);
+  }
+
+  @media (max-width: 899px) {
+    .hero-in {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .now {
+      max-width: 520px;
+      margin-top: 56px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .hero {
+      padding: 48px 0 72px;
+    }
+
+    .name {
+      font-size: 56px;
+    }
+  }
+</style>
