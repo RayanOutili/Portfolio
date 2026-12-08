@@ -1,0 +1,184 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { experiences } from '../data/experiences';
+---
+
+<section id="experiences" class="section" data-nav-section="experiences">
+  <div class="wrap">
+    <SectionHeading n={4} title="Expériences" />
+    {
+      experiences.map((exp) => {
+        const missionIds = exp.roles.map((_, i) => `missions-${exp.id}-${i}`);
+        return (
+          <article class:list={['experience', { 'is-open': exp.open }]} data-experience>
+            <header class="head">
+              <h3>{exp.company}</h3>
+              <p class="where">{exp.where}</p>
+            </header>
+            <div class="body">
+              <div class="side">
+                <p class="kind">{exp.kind}</p>
+                <p>{exp.kindDetail}</p>
+              </div>
+              <div>
+                {exp.roles.map((role, i) => (
+                  <div class="role">
+                    <h4>{role.title}</h4>
+                    <p class="when">{role.when}</p>
+                    <p class="context">{role.context}</p>
+                    <div class="missions" id={missionIds[i]} hidden={!exp.open}>
+                      <p>{role.missions}</p>
+                    </div>
+                  </div>
+                ))}
+                <p class="tags">{exp.tags}</p>
+                <button class="toggle" type="button" aria-expanded={exp.open ? 'true' : 'false'} aria-controls={missionIds.join(' ')}>
+                  <span>{exp.open ? 'Masquer les missions' : 'Voir les missions'}</span>
+                  <Icon name="chevron" size={14} />
+                </button>
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .experience {
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .experience:last-child {
+    border: 0;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px 24px;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    transition: background 0.35s;
+  }
+
+  .is-open .head {
+    background: var(--surface);
+  }
+
+  h3 {
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+
+  .where {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 32px 48px;
+    padding: 24px 20px 0;
+  }
+
+  .kind {
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .side p:last-child {
+    max-width: 220px;
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .role + .role {
+    margin-top: 36px;
+  }
+
+  h4 {
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: -0.008em;
+  }
+
+  .when {
+    margin-top: 2px;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--accent);
+  }
+
+  .context {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  .missions {
+    overflow: hidden;
+  }
+
+  .missions p {
+    padding-top: 12px;
+    font-size: 15px;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 calc(100% - 9px) / calc(100% - 22px) 2px;
+    color: var(--ink);
+    font: 500 15px Poppins, sans-serif;
+    cursor: pointer;
+  }
+
+  .toggle:hover {
+    color: var(--accent);
+  }
+
+  .toggle :global(svg) {
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .toggle[aria-expanded='true'] :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  @media (max-width: 899px) {
+    .body {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 599px) {
+    h3 {
+      font-size: 26px;
+    }
+
+    .head {
+      margin: 0 -16px;
+      padding: 14px 16px;
+    }
+
+    .body {
+      padding: 20px 0 0;
+    }
+  }
+</style>
