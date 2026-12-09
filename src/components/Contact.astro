@@ -1,0 +1,268 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { site } from '../data/site';
+---
+
+<section id="contact" class="block" data-nav-section="contact" data-contact>
+  <div class="bg" aria-hidden="true" data-contact-bg></div>
+  <div class="wrap" data-contact-inner>
+    <SectionHeading n={6} title="Contact" />
+    <div class="contact">
+      <div class="intro">
+        <h3>Vous cherchez un ingénieur logiciel <span class="nowrap">back-end</span> pour septembre 2027&nbsp;?</h3>
+        <p>N’hésitez pas à me contacter.</p>
+        <div class="row"><span>Mail</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div class="row"><span>LinkedIn</span><a href={site.linkedin}>linkedin.com/in/rayan-outili</a></div>
+        <div class="row"><span>CV</span><a href={site.cv} download>Télécharger le CV en PDF</a></div>
+      </div>
+
+      <form class="form" action={site.formAction} method="post" data-ajax={site.formAjax} data-contact-form>
+        <input type="hidden" name="_subject" value="Nouveau message depuis rayan-outili.fr" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="pair">
+          <label>Nom<input name="name" required autocomplete="name" placeholder="Votre nom" /></label>
+          <label>Email<input name="email" type="email" required autocomplete="email" placeholder="vous@entreprise.fr" /></label>
+        </div>
+        <label>Message<textarea name="message" required rows="5" placeholder="Votre message"></textarea></label>
+        <button class="btn send" type="submit">
+          <span class="label-idle" data-send-idle>Envoyer le message</span>
+          <span class="label-done" data-send-done aria-hidden="true">
+            <Icon name="check" size={18} />
+            Message envoyé, je vous réponds vite.
+          </span>
+        </button>
+        <p class="sr-only" role="status" aria-live="polite" data-send-status></p>
+        <p class="error" data-send-error hidden>
+          L’envoi n’a pas marché. Vous pouvez m’écrire directement à <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+        <p class="note">Ou directement par mail à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* le contact est un grand bloc marine dans les deux thèmes */
+  .block {
+    position: relative;
+    isolation: isolate;
+    margin-top: 160px;
+    padding: 120px 0 128px;
+    scroll-margin-top: 72px;
+    color: var(--navy-ink);
+    --ink: var(--navy-ink);
+    --ink-2: var(--navy-ink-2);
+    --accent: var(--navy-accent);
+    --rule: var(--navy-rule);
+    --btn: #455ce9;
+    --btn-hover: #3449c9;
+    --btn-shadow: var(--navy-accent);
+    color-scheme: dark;
+  }
+
+  /* le fond monte du bas quand on arrive sur le contact */
+  .bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 48px 48px 0 0;
+    background: var(--navy);
+    transform-origin: 50% 100%;
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  h3 {
+    max-width: 520px;
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .intro > p {
+    margin: 18px 0 28px;
+    color: var(--ink-2);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    align-items: center;
+    max-width: 440px;
+    min-height: 56px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .row span {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .row a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+    font-size: 17px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .row a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 20px;
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  input:not([type='hidden']),
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--navy-rule);
+    border-radius: var(--radius);
+    background: var(--navy-field);
+    color: var(--navy-ink);
+    font: 400 16px/1.5 Poppins, sans-serif;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  /* le piège à robots de formsubmit reste invisible pour tout le monde */
+  .honey {
+    display: none !important;
+  }
+
+  ::placeholder {
+    color: var(--navy-ink-2);
+    opacity: 1;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--navy-accent);
+    box-shadow: 3px 3px 0 #455ce9;
+  }
+
+  textarea {
+    min-height: 132px;
+    resize: vertical;
+  }
+
+  .send {
+    display: grid;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+    padding: 12px 20px;
+    overflow: hidden;
+  }
+
+  .send > span {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .label-done {
+    visibility: hidden;
+  }
+
+  .send.done {
+    background: var(--navy-accent);
+    color: var(--navy);
+    cursor: default;
+  }
+
+  .send.done:hover,
+  .send.done:active {
+    translate: none;
+    box-shadow: none;
+  }
+
+  .send.done .label-idle {
+    visibility: hidden;
+  }
+
+  .send.done .label-done {
+    visibility: visible;
+  }
+
+  .send[aria-busy='true'] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  .error {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #ffd0d0;
+  }
+
+  .note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .note a,
+  .error a {
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 899px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .block {
+      margin-top: 104px;
+      padding: 80px 0 88px;
+    }
+
+    h3 {
+      font-size: 30px;
+    }
+
+    .pair {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

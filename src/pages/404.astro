@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page introuvable, Rayan Outili">
+  <main class="wrap">
+    <p class="code">404</p>
+    <h1>Cette page n’existe pas.</h1>
+    <p>Le lien est peut-être ancien. Le portfolio, lui, est toujours là.</p>
+    <a class="btn" href="/">Revenir au portfolio</a>
+  </main>
+</Base>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .code {
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 12px 0 16px;
+    font-weight: 600;
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  p:not(.code) {
+    margin-bottom: 32px;
+    color: var(--ink-2);
+  }
+</style>
