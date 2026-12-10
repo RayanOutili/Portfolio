@@ -48,10 +48,12 @@ export const initExperiences = () => {
   });
 };
 
-// la vitrine d'Atlas change d'image au survol et garde celle qu'on a cliquée
-export const initAtlas = () => {
-  const shot = $<HTMLElement>('[data-shot]');
-  const group = $('[data-thumbs]');
+// chaque vitrine change d'image au survol et garde celle qu'on a cliquée
+export const initShowcases = () => $$('[data-showcase]').forEach(initShowcase);
+
+const initShowcase = (showcase: HTMLElement) => {
+  const shot = $<HTMLElement>('[data-shot]', showcase);
+  const group = $('[data-thumbs]', showcase);
   if (!shot || !group) return;
 
   const thumbs = $$<HTMLButtonElement>('.thumb', group);

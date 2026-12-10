@@ -1,12 +1,37 @@
-// le projet perso mis en avant et les projets d'école
+// les projets perso mis en avant et les projets d'école
 
 export type Capture = { id: string; label: string; caption: string };
 
-export const atlas = {
+export type Showcase = {
+  id: string;
+  title: string;
+  kicker: string;
+  url: string;
+  cta: string;
+  ctaLabel: string;
+  tags: string;
+  // la grande image et le format commun à toutes les captures
+  main: string;
+  ratio: [number, number];
+  paragraphs: string[];
+  captures: Capture[];
+};
+
+export const atlas: Showcase = {
+  id: 'atlas',
   title: 'Atlas Party',
   kicker: 'Projet personnel, en ligne sur atlas.rayan-outili.fr',
   url: 'https://atlas.rayan-outili.fr',
+  cta: 'Jouer à Atlas',
+  ctaLabel: 'Jouer à Atlas Party sur atlas.rayan-outili.fr',
   tags: 'TypeScript, React, Fastify, Socket.IO et PostgreSQL.',
+  main: 'ecrans',
+  ratio: [1400, 715],
+  paragraphs: [
+    'Jeu de soirée multijoueur sur la géographie. La télé affiche la partie et les téléphones servent de manette.',
+    'On y trouve 11 mini-jeux pour 2 à 8 joueurs par partie, et le serveur a tenu <strong>600 joueurs en même temps</strong> au test de charge.',
+    'Un serveur qui fait autorité, un acteur par salon et un moteur de jeu pur qu’on peut rejouer, le tout sur un serveur à 1 processeur.',
+  ],
   captures: [
     {
       id: 'salon',
@@ -24,7 +49,30 @@ export const atlas = {
       label: 'le grand bluff',
       caption: 'Le grand bluff, où l’on cherche la vraie réponse parmi les mensonges des autres.',
     },
-  ] satisfies Capture[],
+  ],
+};
+
+export const pixelebrate: Showcase = {
+  id: 'pixelebrate',
+  title: 'Pixelebrate',
+  kicker: 'Projet personnel, en ligne sur pixelebrate.rayan-outili.fr',
+  url: 'https://pixelebrate.rayan-outili.fr',
+  cta: 'Voir la démo',
+  ctaLabel: 'Voir la démo de Pixelebrate sur pixelebrate.rayan-outili.fr',
+  tags: 'Java 21, Spring Boot, TypeScript, Python, FFmpeg, RabbitMQ, PostgreSQL et Angular.',
+  main: 'mur',
+  ratio: [16, 9],
+  paragraphs: [
+    'L’album photo partagé d’un mariage, d’un anniversaire ou d’une remise de diplômes. Les invités scannent un QR code et envoient leurs photos depuis le navigateur, sans rien installer, et elles arrivent en direct sur le grand écran.',
+    'L’organisateur modère et choisit ses coups de cœur, un <strong>film souvenir se monte tout seul</strong> à la fin et l’album se télécharge en une archive.',
+    'Cinq services qui ne se parlent que par messages, une outbox avec confirmation du broker et une saga d’effacement qui délivre un reçu à l’invité.',
+  ],
+  captures: [
+    { id: 'accueil', label: 'l’accueil', caption: 'L’accueil, où l’organisateur crée l’album de son événement.' },
+    { id: 'moderation', label: 'la modération', caption: 'La modération, où l’on masque une photo ou la marque en coup de cœur.' },
+    { id: 'album', label: 'l’album', caption: 'L’album de fin de soirée avec le film et l’archive à télécharger.' },
+    { id: 'film', label: 'le film', caption: 'Le carton de titre du film souvenir, monté par FFmpeg.' },
+  ],
 };
 
 export type SchoolProject = {
@@ -36,6 +84,13 @@ export type SchoolProject = {
 };
 
 export const schoolProjects: SchoolProject[] = [
+  {
+    title: 'Le refuge veille',
+    icons: ['spring', 'angular'],
+    description:
+      'Suivi d’un refuge animalier réalisé en équipe de trois. Des capteurs simulés publient en MQTT, une télémétrie NestJS traduit et vérifie leurs mesures avec une outbox, et un monolithe modulaire Spring Boot en tire des alertes poussées en direct aux soigneurs.',
+    tags: 'Java 21, Spring Boot, NestJS, MQTT, TimescaleDB, Angular et ArchUnit.',
+  },
   {
     title: 'LetsGoBiking',
     icons: ['cs', 'dotnet'],
