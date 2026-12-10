@@ -1,22 +1,32 @@
 # Portfolio
 
-Portfolio personnel de Rayan Outili, en ligne sur [rayan-outili.fr](https://rayan-outili.fr).
+Mon site perso, en ligne sur [rayan-outili.fr](https://rayan-outili.fr).
 
-Développé en React et TailwindCSS.
+Fait avec [Astro](https://astro.build) en site statique. Le navigateur ne reçoit que du HTML et les quelques scripts d'animation écrits avec [GSAP](https://gsap.com).
+
+## Organisation
+
+- `src/data/` le contenu du site (accueil, parcours, compétences, expériences et projets)
+- `src/components/` une section de la page par composant
+- `src/scripts/` les animations et les interactions, un fichier par sujet
+- `src/styles/` les couleurs des deux thèmes et les styles communs
+- `src/assets/` les captures d'Atlas Party, optimisées au build
 
 ## Lancer en local
 
 ```bash
 npm install
-npm start
+npm run dev
 ```
 
+`npm run build` vérifie les types avec `astro check` puis génère le site dans `dist/`.
+
 ## Déployer
+
+Le site est publié sur GitHub Pages depuis la branche `gh-pages`.
 
 ```bash
 npm run deploy
 ```
 
-![image](https://github.com/RayanOUTILI/Portfolio/assets/59539437/54bac067-c762-46b1-9b6d-84ceea4e7e91)
-
-![image](https://github.com/RayanOUTILI/Portfolio/assets/59539437/4b1671e4-8a03-443a-bebc-c9ee47faabea)
+L'ancienne version du site, en React, est gardée dans la release `v1.0`.
