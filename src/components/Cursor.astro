@@ -1,0 +1,66 @@
+---
+// le curseur carré de l'ancien site qui devient un cadre sur les liens
+---
+
+<div class="cursor" aria-hidden="true" data-cursor-el><i><b>Jouer</b></i></div>
+
+<style>
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  :global(.has-cursor) .cursor {
+    display: block;
+  }
+
+  .cursor:global(.on) {
+    opacity: 1;
+  }
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--accent);
+    border-radius: 1px;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+    transition:
+      width 0.3s var(--ease-out),
+      height 0.3s var(--ease-out),
+      background 0.25s;
+  }
+
+  b {
+    font: 500 14px Poppins, sans-serif;
+    color: var(--on-accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .cursor[data-state='link'] i {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius);
+    background: transparent;
+  }
+
+  .cursor[data-state='play'] i {
+    width: 88px;
+    height: 40px;
+    border-radius: var(--radius);
+  }
+
+  .cursor[data-state='play'] b {
+    opacity: 1;
+    transition-delay: 0.1s;
+  }
+</style>
