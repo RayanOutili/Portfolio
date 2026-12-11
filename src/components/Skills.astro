@@ -14,7 +14,7 @@ import { skillRows } from '../data/skills';
           <div class="list">
             {row.items.map((skill, i) => (
               <span class="skill" style={`--i:${i}`}>
-                <TechIcon icon={skill.icon} />
+                <TechIcon icon={skill.icon} colored />
                 {skill.label}
               </span>
             ))}
@@ -78,12 +78,11 @@ import { skillRows } from '../data/skills';
     transform: translateY(-4px);
   }
 
-  /* sur une rangée les icônes se colorent l'une après l'autre */
-  .row:hover :global(img),
-  .row.lit :global(img) {
-    filter: none;
-    opacity: 1;
-    transition-delay: calc(var(--i) * 90ms);
+  /* sur une rangée les icônes sautent l'une après l'autre */
+  .row:hover :global(.tech-icon),
+  .row.lit :global(.tech-icon) {
+    transform: translateY(-4px);
+    transition-delay: calc(var(--i) * 60ms);
   }
 
   .concepts {

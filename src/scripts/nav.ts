@@ -6,6 +6,8 @@ export const initNav = () => {
   const sections = $$('[data-nav-section]');
   const links = $$('[data-nav-link]');
   const contact = $('[data-contact]');
+  const scenes = $('.scenes');
+  const hero = $('.hero');
   let active: string | null = null;
 
   const place = () => {
@@ -35,8 +37,14 @@ export const initNav = () => {
     // en bas de page le contact est trop court pour passer la ligne
     if (h + scrollY >= document.documentElement.scrollHeight - 4) key = 'contact';
     setActive(key);
-    // le rail social s'efface au-dessus du bloc marine
-    if (contact) document.documentElement.classList.toggle('on-contact', contact.getBoundingClientRect().top < 200);
+    // le rail social s'efface sur le bloc marine et les scènes et passe en blanc sur le bleu
+    const under = (el: Element | null) => {
+      const box = el?.getBoundingClientRect();
+      return !!box && box.top < 216 && box.bottom > 120;
+    };
+    const root = document.documentElement;
+    root.classList.toggle('rail-off', under(contact) || under(scenes));
+    root.classList.toggle('rail-light', under(hero));
   });
 
   addEventListener('resize', place);

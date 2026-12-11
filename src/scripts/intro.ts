@@ -23,13 +23,14 @@ export const playIntro = () => {
       .from('.hero .lead', { y: 16, autoAlpha: 0 }, 'text+=0.1')
       .fromTo(
         '.hero .availability .hl',
-        { backgroundSize: '0% 45%' },
-        { backgroundSize: '100% 45%', duration: 0.8, ease: 'power2.inOut' },
+        { backgroundSize: '0% 100%' },
+        { backgroundSize: '100% 100%', duration: 0.8, ease: 'power2.inOut' },
         'text+=0.15',
       )
       .from('.hero .actions > *, .hero .links', { y: 12, autoAlpha: 0, stagger: 0.08 }, 'text+=0.3')
       .from('.hero .now', { y: 16, autoAlpha: 0, duration: 0.5 }, 'text-=0.2')
-      .from('.hero .now-item', { y: 16, autoAlpha: 0, stagger: 0.12 }, '<0.15');
+      .from('.hero .now-item', { y: 16, autoAlpha: 0, stagger: 0.12 }, '<0.15')
+      .from('.hero .tile', { y: 180, autoAlpha: 0, stagger: 0.09, duration: 0.9, clearProps: 'transform' }, 'text-=0.1');
   }
 
   root.classList.remove('preload');

@@ -9,20 +9,20 @@ import { atlas, pixelebrate, sanctuaire, schoolProjects, stackTrace, vigile } fr
 <section id="projets" class="section" data-nav-section="projets">
   <div class="wrap">
     <SectionHeading n={5} title="Projets" aside="Quatre projets personnels et cinq projets d’école." />
+  </div>
 
+  <div class="scenes">
     <Showcase project={atlas} />
-
-    <Showcase project={pixelebrate}>
+    <Showcase project={pixelebrate} flip>
       <PixelebrateFlow />
     </Showcase>
-
     <Showcase project={vigile} />
-
-    <Showcase project={stackTrace} />
-
-    <h3 class="school-title">Projets d’école</h3>
+    <Showcase project={stackTrace} flip />
     <Showcase project={sanctuaire} />
+  </div>
 
+  <div class="wrap">
+    <h3 class="school-title">Mes autres projets d’école</h3>
     <ul class="school">
       {
         schoolProjects.map((project) => (
@@ -51,14 +51,11 @@ import { atlas, pixelebrate, sanctuaire, schoolProjects, stackTrace, vigile } fr
 
 <style>
   .school-title {
-    margin: 72px 0 20px;
+    margin: 112px 0 32px;
     font-weight: 600;
-    font-size: 24px;
-    letter-spacing: -0.02em;
-  }
-
-  .school {
-    margin-top: 48px;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
   }
 
   .school li {

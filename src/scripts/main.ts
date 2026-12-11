@@ -4,6 +4,7 @@ import { playIntro } from './intro';
 import { initNav, initSkillRows } from './nav';
 import { initCursor, initMagnets } from './pointer';
 import { initFlow } from './flow';
+import { initScenes } from './scenes';
 import { initExperiences, initReveals, initShowcases } from './sections';
 
 playIntro();
@@ -13,6 +14,7 @@ initNav();
 initSkillRows();
 initExperiences();
 initShowcases();
+initScenes();
 initFlow();
 initReveals();
 initCursor();

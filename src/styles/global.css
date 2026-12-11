@@ -168,8 +168,8 @@ a {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding: 0 0.08em 0.1em;
+  margin: 0 -0.08em -0.1em;
 }
 
 .letter {

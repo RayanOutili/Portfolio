@@ -2,9 +2,15 @@
 
 export type Capture = { id: string; label: string; caption: string };
 
+// les couleurs viennent de l'appli elle-même et habillent toute la scène
+export type Colors = { bg: string; ink: string; accent: string; surface: string; rule: string };
+
 export type Showcase = {
   id: string;
   title: string;
+  // une phrase courte pour la tuile de l'accueil
+  pitch: string;
+  colors: Colors;
   kicker: string;
   // sans adresse publique la vitrine n'a ni lien ni bouton
   url?: string;
@@ -14,6 +20,7 @@ export type Showcase = {
   tags: string;
   // la grande image et le format commun à toutes les captures
   main: string;
+  mainCaption: string;
   ratio: [number, number];
   paragraphs: string[];
   captures: Capture[];
@@ -22,12 +29,15 @@ export type Showcase = {
 export const atlas: Showcase = {
   id: "atlas",
   title: "Atlas Party",
+  pitch: "Le jeu de géographie pour les soirées",
+  colors: { bg: "#ff6b3d", ink: "#17162b", accent: "#17162b", surface: "#ff8259", rule: "#c94a20" },
   kicker: "Projet personnel, en ligne sur atlas.rayan-outili.fr",
   url: "https://atlas.rayan-outili.fr",
   cta: "Jouer à Atlas",
   ctaLabel: "Jouer à Atlas Party sur atlas.rayan-outili.fr",
   tags: "TypeScript, React, Fastify, Socket.IO et PostgreSQL.",
   main: "ecrans",
+  mainCaption: "La télé affiche la partie, les téléphones servent de manette.",
   ratio: [1400, 715],
   paragraphs: [
     "Jeu de soirée multijoueur sur la géographie. La télé affiche la partie et les téléphones servent de manette.",
@@ -63,6 +73,8 @@ export const atlas: Showcase = {
 export const pixelebrate: Showcase = {
   id: "pixelebrate",
   title: "Pixelebrate",
+  pitch: "L’album photo rempli par les invités",
+  colors: { bg: "#0b0b0f", ink: "#ffffff", accent: "#c6ff2e", surface: "#19191f", rule: "#3a3a45" },
   kicker: "Projet personnel, en ligne sur pixelebrate.rayan-outili.fr",
   url: "https://pixelebrate.rayan-outili.fr",
   cta: "Voir la démo",
@@ -70,6 +82,7 @@ export const pixelebrate: Showcase = {
   note: "Code sur demande",
   tags: "Java 21, Spring Boot, TypeScript, Python, FFmpeg, RabbitMQ, PostgreSQL et Angular.",
   main: "mur",
+  mainCaption: "Le grand écran de la soirée, où les photos arrivent en direct.",
   ratio: [16, 9],
   paragraphs: [
     "L’album photo partagé d’un mariage, d’un anniversaire ou d’une remise de diplômes. Les invités scannent un QR code et envoient leurs photos depuis le navigateur, sans rien installer, et elles arrivent en direct sur le grand écran.",
@@ -105,10 +118,13 @@ export const pixelebrate: Showcase = {
 export const vigile: Showcase = {
   id: "vigile",
   title: "Vigile",
+  pitch: "Le tableau de bord d’un petit serveur",
+  colors: { bg: "#ffd84a", ink: "#0d0e10", accent: "#0d0e10", surface: "#ffe27a", rule: "#c9a41f" },
   kicker: "Projet personnel open source",
   note: "Code bientôt public",
   tags: "TypeScript, React, Node.js, SQLite, Docker et Caddy.",
   main: "apercu",
+  mainCaption: "La vue d’ensemble, sur des sites de démonstration.",
   ratio: [16, 10],
   paragraphs: [
     "Le tableau de bord de ceux qui hébergent plusieurs sites sur un petit serveur. D’un coup d’œil on voit quel site répond, lequel consomme la mémoire et ce qui arrive à échéance, le tout décrit dans un seul fichier de configuration.",
@@ -140,10 +156,13 @@ export const vigile: Showcase = {
 export const stackTrace: Showcase = {
   id: "stack-trace",
   title: "Stack Trace",
+  pitch: "L’entraînement aux entretiens techniques",
+  colors: { bg: "#ffa9d6", ink: "#1a2238", accent: "#1a2238", surface: "#ffc2e2", rule: "#c96e9e" },
   kicker: "Projet personnel, bientôt ouvert à tous",
   note: "Démo bientôt en ligne",
   tags: "TypeScript, React, Node.js, Zod, Java 21, Spring, PostgreSQL et Docker.",
   main: "ecrans",
+  mainCaption: "La séance du jour, sur l’ordinateur et le téléphone.",
   ratio: [16, 10],
   paragraphs: [
     "Une appli pour préparer ses entretiens techniques en réactivant tout le programme d’un ingénieur logiciel. Dix minutes par jour, des bugs à trouver, du code à relire et des notions à expliquer à voix haute, et la révision espacée choisit ce qui revient.",
@@ -179,10 +198,13 @@ export const stackTrace: Showcase = {
 export const sanctuaire: Showcase = {
   id: "sanctuaire",
   title: "Sanctuaire",
+  pitch: "Le suivi d’un refuge d’animaux",
+  colors: { bg: "#0b2b3b", ink: "#f3f8fa", accent: "#f5b921", surface: "#12394d", rule: "#2d566b" },
   kicker: "Projet d’école à Polytech Nice Sophia, en équipe de trois",
   note: "Code bientôt public",
   tags: "Java 21, Spring Boot, NestJS, MQTT, TimescaleDB, Angular et ArchUnit.",
   main: "soigneur",
+  mainCaption: "L’espace du soigneur, avec les alertes à traiter.",
   ratio: [16, 10],
   paragraphs: [
     "Le suivi d’un refuge de réhabilitation animalière, des capteurs des enclos jusqu’aux écrans de l’équipe. Le soigneur, le vétérinaire et la direction ont chacun leur espace, et Hulotte la chouette résume l’état du refuge.",

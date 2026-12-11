@@ -21,8 +21,8 @@ import { site } from '../data/site';
     transition: opacity 0.3s;
   }
 
-  /* le rail s'efface quand le bloc contact passe dessous */
-  :global(.on-contact) .rail {
+  /* le rail s'efface quand un bloc de couleur passe dessous */
+  :global(.rail-off) .rail {
     opacity: 0;
     pointer-events: none;
   }
@@ -34,6 +34,10 @@ import { site } from '../data/site';
     height: 44px;
     color: var(--ink-2);
     transition: color 0.2s;
+  }
+
+  :global(.rail-light) .rail a {
+    color: #fff;
   }
 
   a:hover {

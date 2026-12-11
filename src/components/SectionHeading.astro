@@ -37,9 +37,10 @@ const { n, title, aside } = Astro.props;
   h2 {
     margin-top: 12px;
     font-weight: 600;
-    font-size: 56px;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
 
   .aside {
@@ -54,8 +55,5 @@ const { n, title, aside } = Astro.props;
       margin-bottom: 40px;
     }
 
-    h2 {
-      font-size: 40px;
-    }
   }
 </style>

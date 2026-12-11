@@ -54,42 +54,41 @@ export const initShowcases = () => $$('[data-showcase]').forEach(initShowcase);
 const initShowcase = (showcase: HTMLElement) => {
   const shot = $<HTMLElement>('[data-shot]', showcase);
   const group = $('[data-thumbs]', showcase);
+  const caption = $('[data-caption-text]', showcase);
   if (!shot || !group) return;
 
   const thumbs = $$<HTMLButtonElement>('.thumb', group);
-  const base = shot.dataset.base ?? '';
-  let picked = base;
-  let shown = base;
+  let picked = thumbs[0];
+  let shown = thumbs[0];
 
-  const show = (src: string) => {
-    if (src === shown) return;
-    shown = src;
+  const show = (thumb: HTMLButtonElement) => {
+    if (thumb === shown) return;
+    shown = thumb;
+    if (caption) caption.textContent = thumb.dataset.caption ?? '';
     const img = new Image();
     img.className = 'shot-img';
     img.alt = '';
-    img.src = src;
+    img.src = thumb.dataset.src ?? '';
     const olds = $$('.shot-img', shot);
     shot.append(img);
     if (reducedMotion()) {
       olds.forEach((old) => old.remove());
       return;
     }
+    // la nouvelle capture se dévoile par la gauche
     gsap.fromTo(
       img,
-      { autoAlpha: 0, scale: 1.03 },
-      { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'power2.out', onComplete: () => olds.forEach((old) => old.remove()) },
+      { clipPath: 'inset(0 100% 0 0)' },
+      { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'power3.inOut', onComplete: () => olds.forEach((old) => old.remove()) },
     );
   };
 
   thumbs.forEach((thumb) => {
-    const src = thumb.dataset.src ?? base;
-    thumb.addEventListener('mouseenter', () => show(src));
-    thumb.addEventListener('focus', () => show(src));
+    thumb.addEventListener('mouseenter', () => show(thumb));
+    thumb.addEventListener('focus', () => show(thumb));
     thumb.addEventListener('click', () => {
-      // un second clic sur la même capture revient à l'image de départ
-      picked = picked === src ? base : src;
-      thumbs.forEach((other) => other.setAttribute('aria-pressed', String(other.dataset.src === picked)));
-      group.classList.toggle('picking', picked !== base);
+      picked = thumb;
+      thumbs.forEach((other) => other.setAttribute('aria-pressed', String(other === picked)));
       show(picked);
     });
   });

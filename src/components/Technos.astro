@@ -9,7 +9,7 @@ import { technos } from '../data/site';
     {
       technos.map((tech) => (
         <li data-tech>
-          <TechIcon icon={tech.icon} size={40} />
+          <TechIcon icon={tech.icon} size={40} colored />
           <span>{tech.label}</span>
         </li>
       ))
@@ -22,6 +22,7 @@ import { technos } from '../data/site';
     display: flex;
     align-items: center;
     gap: 40px;
+    padding-top: 56px;
     padding-bottom: 16px;
   }
 
