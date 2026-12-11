@@ -20,82 +20,197 @@ export type Showcase = {
 };
 
 export const atlas: Showcase = {
-  id: 'atlas',
-  title: 'Atlas Party',
-  kicker: 'Projet personnel, en ligne sur atlas.rayan-outili.fr',
-  url: 'https://atlas.rayan-outili.fr',
-  cta: 'Jouer à Atlas',
-  ctaLabel: 'Jouer à Atlas Party sur atlas.rayan-outili.fr',
-  tags: 'TypeScript, React, Fastify, Socket.IO et PostgreSQL.',
-  main: 'ecrans',
+  id: "atlas",
+  title: "Atlas Party",
+  kicker: "Projet personnel, en ligne sur atlas.rayan-outili.fr",
+  url: "https://atlas.rayan-outili.fr",
+  cta: "Jouer à Atlas",
+  ctaLabel: "Jouer à Atlas Party sur atlas.rayan-outili.fr",
+  tags: "TypeScript, React, Fastify, Socket.IO et PostgreSQL.",
+  main: "ecrans",
   ratio: [1400, 715],
   paragraphs: [
-    'Jeu de soirée multijoueur sur la géographie. La télé affiche la partie et les téléphones servent de manette.',
-    'On y trouve 11 mini-jeux pour 2 à 8 joueurs par partie, et le serveur a tenu <strong>600 joueurs en même temps</strong> au test de charge.',
-    'Un serveur qui fait autorité, un acteur par salon et un moteur de jeu pur qu’on peut rejouer, le tout sur un serveur à 1 processeur.',
+    "Jeu de soirée multijoueur sur la géographie. La télé affiche la partie et les téléphones servent de manette.",
+    "On y trouve 11 mini-jeux pour 2 à 8 joueurs par partie, et le serveur a tenu <strong>600 joueurs en même temps</strong> au test de charge.",
+    "Un serveur qui fait autorité, un acteur par salon et un moteur de jeu pur qu’on peut rejouer, le tout sur un serveur à 1 processeur.",
   ],
   captures: [
     {
-      id: 'salon',
-      label: 'le salon',
-      caption: 'Le salon, qu’on rejoint depuis son téléphone avec le code de la partie.',
-    },
-    { id: 'podium', label: 'le podium', caption: 'Le podium et les scores de fin de partie.' },
-    {
-      id: 'coup-de-crayon',
-      label: 'le coup de crayon',
-      caption: 'Le coup de crayon, où l’on redessine un pays au doigt.',
+      id: "salon",
+      label: "le salon",
+      caption:
+        "Le salon, qu’on rejoint depuis son téléphone avec le code de la partie.",
     },
     {
-      id: 'grand-bluff',
-      label: 'le grand bluff',
-      caption: 'Le grand bluff, où l’on cherche la vraie réponse parmi les mensonges des autres.',
+      id: "podium",
+      label: "le podium",
+      caption: "Le podium et les scores de fin de partie.",
+    },
+    {
+      id: "coup-de-crayon",
+      label: "le coup de crayon",
+      caption: "Le coup de crayon, où l’on redessine un pays au doigt.",
+    },
+    {
+      id: "grand-bluff",
+      label: "le grand bluff",
+      caption:
+        "Le grand bluff, où l’on cherche la vraie réponse parmi les mensonges des autres.",
     },
   ],
 };
 
 export const pixelebrate: Showcase = {
-  id: 'pixelebrate',
-  title: 'Pixelebrate',
-  kicker: 'Projet personnel, en ligne sur pixelebrate.rayan-outili.fr',
-  url: 'https://pixelebrate.rayan-outili.fr',
-  cta: 'Voir la démo',
-  ctaLabel: 'Voir la démo de Pixelebrate sur pixelebrate.rayan-outili.fr',
-  note: 'Code sur demande',
-  tags: 'Java 21, Spring Boot, TypeScript, Python, FFmpeg, RabbitMQ, PostgreSQL et Angular.',
-  main: 'mur',
+  id: "pixelebrate",
+  title: "Pixelebrate",
+  kicker: "Projet personnel, en ligne sur pixelebrate.rayan-outili.fr",
+  url: "https://pixelebrate.rayan-outili.fr",
+  cta: "Voir la démo",
+  ctaLabel: "Voir la démo de Pixelebrate sur pixelebrate.rayan-outili.fr",
+  note: "Code sur demande",
+  tags: "Java 21, Spring Boot, TypeScript, Python, FFmpeg, RabbitMQ, PostgreSQL et Angular.",
+  main: "mur",
   ratio: [16, 9],
   paragraphs: [
-    'L’album photo partagé d’un mariage, d’un anniversaire ou d’une remise de diplômes. Les invités scannent un QR code et envoient leurs photos depuis le navigateur, sans rien installer, et elles arrivent en direct sur le grand écran.',
-    'L’organisateur modère et choisit ses coups de cœur, un <strong>film souvenir se monte tout seul</strong> à la fin et l’album se télécharge en une archive.',
-    'Cinq services qui ne se parlent que par messages, une outbox avec confirmation du broker et une saga d’effacement qui délivre un reçu à l’invité.',
+    "L’album photo partagé d’un mariage, d’un anniversaire ou d’une remise de diplômes. Les invités scannent un QR code et envoient leurs photos depuis le navigateur, sans rien installer, et elles arrivent en direct sur le grand écran.",
+    "L’organisateur modère et choisit ses coups de cœur, un <strong>film souvenir se monte tout seul</strong> à la fin et l’album se télécharge en une archive.",
+    "Cinq services qui ne se parlent que par messages, une outbox avec confirmation du broker et une saga d’effacement qui délivre un reçu à l’invité.",
   ],
   captures: [
-    { id: 'accueil', label: 'l’accueil', caption: 'L’accueil, où l’organisateur crée l’album de son événement.' },
-    { id: 'moderation', label: 'la modération', caption: 'La modération, où l’on masque une photo ou la marque en coup de cœur.' },
-    { id: 'album', label: 'l’album', caption: 'L’album de fin de soirée avec le film et l’archive à télécharger.' },
-    { id: 'film', label: 'le film', caption: 'Le carton de titre du film souvenir, monté par FFmpeg.' },
+    {
+      id: "accueil",
+      label: "l’accueil",
+      caption: "L’accueil, où l’organisateur crée l’album de son événement.",
+    },
+    {
+      id: "moderation",
+      label: "la modération",
+      caption:
+        "La modération, où l’on masque une photo ou la marque en coup de cœur.",
+    },
+    {
+      id: "album",
+      label: "l’album",
+      caption:
+        "L’album de fin de soirée avec le film et l’archive à télécharger.",
+    },
+    {
+      id: "film",
+      label: "le film",
+      caption: "Le carton de titre du film souvenir, monté par FFmpeg.",
+    },
+  ],
+};
+
+export const vigile: Showcase = {
+  id: "vigile",
+  title: "Vigile",
+  kicker: "Projet personnel open source",
+  note: "Code bientôt public",
+  tags: "TypeScript, React, Node.js, SQLite, Docker et Caddy.",
+  main: "apercu",
+  ratio: [16, 10],
+  paragraphs: [
+    "Le tableau de bord de ceux qui hébergent plusieurs sites sur un petit serveur. D’un coup d’œil on voit quel site répond, lequel consomme la mémoire et ce qui arrive à échéance, le tout décrit dans un seul fichier de configuration.",
+    "Chaque site est sondé à travers le proxy comme un vrai visiteur puis croisé avec ses conteneurs Docker, pour faire la différence entre <strong>un site tombé et un login qui répond à sa place</strong>. Des widgets affichent les chiffres de chaque projet depuis une URL, un fichier ou une base PostgreSQL en lecture seule.",
+    "Il peut aussi servir de login commun devant les autres sites, et seul un petit conteneur isolé lit le socket Docker. Des <strong>skills et des agents Claude Code</strong> livrés avec le dépôt aident à ajouter un site ou à écrire un widget en quelques minutes.",
+  ],
+  captures: [
+    {
+      id: "projets",
+      label: "les sites",
+      caption:
+        "Les sites hébergés avec leur état, leur mémoire et leur disponibilité sur 30 jours.",
+    },
+    {
+      id: "serveur",
+      label: "le serveur",
+      caption:
+        "Le serveur, avec l’historique du processeur et la mémoire de chaque conteneur.",
+    },
+    {
+      id: "widgets",
+      label: "les widgets",
+      caption:
+        "Les widgets, qui affichent les chiffres d’un projet comme les commandes d’une boutique.",
+    },
+  ],
+};
+
+export const stackTrace: Showcase = {
+  id: "stack-trace",
+  title: "Stack Trace",
+  kicker: "Projet personnel, bientôt ouvert à tous",
+  note: "Démo bientôt en ligne",
+  tags: "TypeScript, React, Node.js, Zod, Java 21, Spring, PostgreSQL et Docker.",
+  main: "ecrans",
+  ratio: [16, 10],
+  paragraphs: [
+    "Une appli pour préparer ses entretiens techniques en réactivant tout le programme d’un ingénieur logiciel. Dix minutes par jour, des bugs à trouver, du code à relire et des notions à expliquer à voix haute, et la révision espacée choisit ce qui revient.",
+    "Pas d’IA pour corriger. Une notion se termine par des points clés à cocher et <strong>chacun des 177 exercices est prouvé avant d’entrer dans l’appli</strong>. Le bug doit faire échouer ses tests JUnit avec le vrai Java et le vrai Spring, le bon correctif doit les faire passer et tous les autres doivent échouer.",
+    "Une PWA installable qui marche hors ligne avec un service worker écrit à la main, et un petit serveur Node sans framework qui fusionne la progression du PC et du téléphone.",
+  ],
+  captures: [
+    {
+      id: "bug",
+      label: "un exercice de bug",
+      caption:
+        "Un exercice de bug, où l’on touche la ligne fautive avant de choisir le correctif.",
+    },
+    {
+      id: "correction",
+      label: "la correction",
+      caption:
+        "La correction avec le correctif, le pourquoi et le jour où la question revient.",
+    },
+    {
+      id: "notion",
+      label: "une notion",
+      caption: "Une notion à expliquer, corrigée par ses points clés à cocher.",
+    },
+    {
+      id: "entrainement",
+      label: "l’entraînement",
+      caption: "L’entraînement à la carte par format, niveau et sujet.",
+    },
   ],
 };
 
 export const sanctuaire: Showcase = {
-  id: 'sanctuaire',
-  title: 'Sanctuaire',
-  kicker: 'Projet d’école à Polytech Nice Sophia, en équipe de trois',
-  note: 'Code bientôt public',
-  tags: 'Java 21, Spring Boot, NestJS, MQTT, TimescaleDB, Angular et ArchUnit.',
-  main: 'soigneur',
+  id: "sanctuaire",
+  title: "Sanctuaire",
+  kicker: "Projet d’école à Polytech Nice Sophia, en équipe de trois",
+  note: "Code bientôt public",
+  tags: "Java 21, Spring Boot, NestJS, MQTT, TimescaleDB, Angular et ArchUnit.",
+  main: "soigneur",
   ratio: [16, 10],
   paragraphs: [
-    'Le suivi d’un refuge de réhabilitation animalière, des capteurs des enclos jusqu’aux écrans de l’équipe. Le soigneur, le vétérinaire et la direction ont chacun leur espace, et Hulotte la chouette résume l’état du refuge.',
-    'Sept modèles de capteurs simulés publient en MQTT, chacun au format de son fabricant. Une télémétrie NestJS les traduit, les vérifie et les republie par une <strong>outbox</strong>.',
-    'Le backend est un monolithe modulaire Spring Boot découpé en bounded contexts, dont <strong>sept règles ArchUnit</strong> vérifient les frontières à chaque build. Les alertes arrivent en direct sur les écrans.',
+    "Le suivi d’un refuge de réhabilitation animalière, des capteurs des enclos jusqu’aux écrans de l’équipe. Le soigneur, le vétérinaire et la direction ont chacun leur espace, et Hulotte la chouette résume l’état du refuge.",
+    "Sept modèles de capteurs simulés publient en MQTT, chacun au format de son fabricant. Une télémétrie NestJS les traduit, les vérifie et les republie par une <strong>outbox</strong>.",
+    "Le backend est un monolithe modulaire Spring Boot découpé en bounded contexts, dont <strong>sept règles ArchUnit</strong> vérifient les frontières à chaque build. Les alertes arrivent en direct sur les écrans.",
   ],
   captures: [
-    { id: 'connexion', label: 'la connexion', caption: 'La connexion, avec un compte de démonstration par métier.' },
-    { id: 'veterinaire', label: 'l’espace vétérinaire', caption: 'L’espace vétérinaire et les dossiers des animaux suivis.' },
-    { id: 'dossier', label: 'le dossier médical', caption: 'Le dossier médical de Nayla, avec son poids en direct et ses seuils.' },
-    { id: 'direction', label: 'l’espace direction', caption: 'L’espace direction, qui voit tout le refuge et ses alertes.' },
+    {
+      id: "connexion",
+      label: "la connexion",
+      caption: "La connexion, avec un compte de démonstration par métier.",
+    },
+    {
+      id: "veterinaire",
+      label: "l’espace vétérinaire",
+      caption: "L’espace vétérinaire et les dossiers des animaux suivis.",
+    },
+    {
+      id: "dossier",
+      label: "le dossier médical",
+      caption:
+        "Le dossier médical de Nayla, avec son poids en direct et ses seuils.",
+    },
+    {
+      id: "direction",
+      label: "l’espace direction",
+      caption: "L’espace direction, qui voit tout le refuge et ses alertes.",
+    },
   ],
 };
 
@@ -109,33 +224,33 @@ export type SchoolProject = {
 
 export const schoolProjects: SchoolProject[] = [
   {
-    title: 'LetsGoBiking',
-    icons: ['cs', 'dotnet'],
+    title: "LetsGoBiking",
+    icons: ["cs", "dotnet"],
     description:
-      'Calculateur d’itinéraires à vélo et à pied basé sur l’API JCDecaux. Des services .NET auto-hébergés (proxy, cache et routeur) communiquent par message broker.',
-    tags: 'C#, .NET, ActiveMQ et systèmes distribués.',
-    repo: 'https://github.com/RayanOUTILI/LetsGoBiking',
+      "Calculateur d’itinéraires à vélo et à pied basé sur l’API JCDecaux. Des services .NET auto-hébergés (proxy, cache et routeur) communiquent par message broker.",
+    tags: "C#, .NET, ActiveMQ et systèmes distribués.",
+    repo: "https://github.com/RayanOUTILI/LetsGoBiking",
   },
   {
-    title: 'SophiaEats',
-    icons: ['java', 'angular'],
+    title: "SophiaEats",
+    icons: ["java", "angular"],
     description:
-      'Plateforme de commande de repas réalisée en équipe de cinq. J’y tenais la qualité et le support au Product Owner, avec la stratégie de tests, les user stories et le suivi en Kanban.',
-    tags: 'Java 21, Angular, Maven et Scrum.',
+      "Plateforme de commande de repas réalisée en équipe de cinq. J’y tenais la qualité et le support au Product Owner, avec la stratégie de tests, les user stories et le suivi en Kanban.",
+    tags: "Java 21, Angular, Maven et Scrum.",
   },
   {
-    title: 'Jeu de Nim',
-    icons: ['js', 'docker'],
+    title: "Jeu de Nim",
+    icons: ["js", "docker"],
     description:
-      'Application web où l’on joue au Nim contre une IA qui apprend par renforcement. L’API est documentée et le tout est conteneurisé avec Docker Compose.',
-    tags: 'JavaScript et Docker.',
+      "Application web où l’on joue au Nim contre une IA qui apprend par renforcement. L’API est documentée et le tout est conteneurisé avec Docker Compose.",
+    tags: "JavaScript et Docker.",
   },
   {
-    title: 'Ticket to Ride',
-    icons: ['java', 'maven'],
+    title: "Ticket to Ride",
+    icons: ["java", "maven"],
     description:
-      'Adaptation des Aventuriers du Rail en Java. Des bots aux stratégies différentes sont comparés sur 2 000 parties simulées.',
-    tags: 'Java et Maven.',
-    repo: 'https://github.com/RayanOUTILI/TicketToRide',
+      "Adaptation des Aventuriers du Rail en Java. Des bots aux stratégies différentes sont comparés sur 2 000 parties simulées.",
+    tags: "Java et Maven.",
+    repo: "https://github.com/RayanOUTILI/TicketToRide",
   },
 ];

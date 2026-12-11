@@ -3,18 +3,22 @@ import PixelebrateFlow from './PixelebrateFlow.astro';
 import SectionHeading from './SectionHeading.astro';
 import Showcase from './Showcase.astro';
 import TechIcon from './TechIcon.astro';
-import { atlas, pixelebrate, sanctuaire, schoolProjects } from '../data/projects';
+import { atlas, pixelebrate, sanctuaire, schoolProjects, stackTrace, vigile } from '../data/projects';
 ---
 
 <section id="projets" class="section" data-nav-section="projets">
   <div class="wrap">
-    <SectionHeading n={5} title="Projets" aside="Deux projets personnels en ligne et cinq projets d’école." />
+    <SectionHeading n={5} title="Projets" aside="Quatre projets personnels et cinq projets d’école." />
 
     <Showcase project={atlas} />
 
     <Showcase project={pixelebrate}>
       <PixelebrateFlow />
     </Showcase>
+
+    <Showcase project={vigile} />
+
+    <Showcase project={stackTrace} />
 
     <h3 class="school-title">Projets d’école</h3>
     <Showcase project={sanctuaire} />
