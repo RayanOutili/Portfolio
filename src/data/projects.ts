@@ -81,8 +81,8 @@ export const pixelebrate: Showcase = {
   ctaLabel: "Voir la démo de Pixelebrate sur pixelebrate.rayan-outili.fr",
   note: "Code sur demande",
   tags: "Java 21, Spring Boot, TypeScript, Python, FFmpeg, RabbitMQ, PostgreSQL et Angular.",
-  main: "mur",
-  mainCaption: "Le grand écran de la soirée, où les photos arrivent en direct.",
+  main: "moderation",
+  mainCaption: "L’espace de l’organisateur, où il masque une photo ou la marque en coup de cœur.",
   ratio: [16, 9],
   paragraphs: [
     "L’album photo partagé d’un mariage, d’un anniversaire ou d’une remise de diplômes. Les invités scannent un QR code et envoient leurs photos depuis le navigateur, sans rien installer, et elles arrivent en direct sur le grand écran.",
@@ -96,10 +96,9 @@ export const pixelebrate: Showcase = {
       caption: "L’accueil, où l’organisateur crée l’album de son événement.",
     },
     {
-      id: "moderation",
-      label: "la modération",
-      caption:
-        "La modération, où l’on masque une photo ou la marque en coup de cœur.",
+      id: "mur",
+      label: "le grand écran",
+      caption: "Le grand écran de la soirée, où les photos arrivent en direct.",
     },
     {
       id: "album",

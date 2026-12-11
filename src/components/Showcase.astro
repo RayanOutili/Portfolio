@@ -202,7 +202,9 @@ const vars = [
     overflow: hidden;
     border-radius: 8px;
     background: var(--surface);
-    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45);
+    box-shadow:
+      0 0 0 1px var(--rule),
+      0 30px 60px -20px rgb(0 0 0 / 0.45);
   }
 
   .shot :global(.shot-img) {

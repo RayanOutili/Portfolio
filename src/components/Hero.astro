@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import atlasImg from '../assets/projects/atlas/ecrans.png';
-import pixelImg from '../assets/projects/pixelebrate/mur.jpg';
+import pixelImg from '../assets/projects/pixelebrate/moderation.jpg';
 import stackImg from '../assets/projects/stack-trace/ecrans.jpg';
 import vigileImg from '../assets/projects/vigile/apercu.jpg';
 import { atlas, pixelebrate, stackTrace, vigile } from '../data/projects';
@@ -86,9 +86,9 @@ const tiles = [
   }
 
   .name {
-    margin: 0 0 32px -0.05em;
+    margin: 6px 0 24px -0.04em;
     font-weight: 600;
-    font-size: clamp(50px, 14.1vw, 204px);
+    font-size: clamp(48px, 7.4vw, 104px);
     line-height: 1.08;
     letter-spacing: -0.055em;
     white-space: nowrap;
@@ -214,19 +214,9 @@ const tiles = [
     padding: 18px 0 0 18px;
     overflow: hidden;
     border-radius: 8px;
-    background: var(--surface);
-    color: var(--ink);
-    text-decoration: none;
-    transition:
-      background 0.35s,
-      color 0.35s;
-  }
-
-  /* la couleur du projet n'arrive qu'au survol */
-  .tile:hover,
-  .tile:focus-visible {
     background: var(--tile);
     color: var(--tile-ink);
+    text-decoration: none;
   }
 
   .tile-title {
@@ -284,7 +274,7 @@ const tiles = [
 
     .name {
       margin-bottom: 14px;
-      font-size: 15.2vw;
+      font-size: 12.4vw;
     }
 
     .lead {
