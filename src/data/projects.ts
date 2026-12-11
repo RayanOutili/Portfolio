@@ -6,9 +6,11 @@ export type Showcase = {
   id: string;
   title: string;
   kicker: string;
-  url: string;
-  cta: string;
-  ctaLabel: string;
+  // sans adresse publique la vitrine n'a ni lien ni bouton
+  url?: string;
+  cta?: string;
+  ctaLabel?: string;
+  note?: string;
   tags: string;
   // la grande image et le format commun à toutes les captures
   main: string;
@@ -59,6 +61,7 @@ export const pixelebrate: Showcase = {
   url: 'https://pixelebrate.rayan-outili.fr',
   cta: 'Voir la démo',
   ctaLabel: 'Voir la démo de Pixelebrate sur pixelebrate.rayan-outili.fr',
+  note: 'Code sur demande',
   tags: 'Java 21, Spring Boot, TypeScript, Python, FFmpeg, RabbitMQ, PostgreSQL et Angular.',
   main: 'mur',
   ratio: [16, 9],
@@ -75,6 +78,27 @@ export const pixelebrate: Showcase = {
   ],
 };
 
+export const sanctuaire: Showcase = {
+  id: 'sanctuaire',
+  title: 'Sanctuaire',
+  kicker: 'Projet d’école à Polytech Nice Sophia, en équipe de trois',
+  note: 'Code bientôt public',
+  tags: 'Java 21, Spring Boot, NestJS, MQTT, TimescaleDB, Angular et ArchUnit.',
+  main: 'soigneur',
+  ratio: [16, 10],
+  paragraphs: [
+    'Le suivi d’un refuge de réhabilitation animalière, des capteurs des enclos jusqu’aux écrans de l’équipe. Le soigneur, le vétérinaire et la direction ont chacun leur espace, et Hulotte la chouette résume l’état du refuge.',
+    'Sept modèles de capteurs simulés publient en MQTT, chacun au format de son fabricant. Une télémétrie NestJS les traduit, les vérifie et les republie par une <strong>outbox</strong>.',
+    'Le backend est un monolithe modulaire Spring Boot découpé en bounded contexts, dont <strong>sept règles ArchUnit</strong> vérifient les frontières à chaque build. Les alertes arrivent en direct sur les écrans.',
+  ],
+  captures: [
+    { id: 'connexion', label: 'la connexion', caption: 'La connexion, avec un compte de démonstration par métier.' },
+    { id: 'veterinaire', label: 'l’espace vétérinaire', caption: 'L’espace vétérinaire et les dossiers des animaux suivis.' },
+    { id: 'dossier', label: 'le dossier médical', caption: 'Le dossier médical de Nayla, avec son poids en direct et ses seuils.' },
+    { id: 'direction', label: 'l’espace direction', caption: 'L’espace direction, qui voit tout le refuge et ses alertes.' },
+  ],
+};
+
 export type SchoolProject = {
   title: string;
   icons: [string, string];
@@ -84,13 +108,6 @@ export type SchoolProject = {
 };
 
 export const schoolProjects: SchoolProject[] = [
-  {
-    title: 'Le refuge veille',
-    icons: ['spring', 'angular'],
-    description:
-      'Suivi d’un refuge animalier réalisé en équipe de trois. Des capteurs simulés publient en MQTT, une télémétrie NestJS traduit et vérifie leurs mesures avec une outbox, et un monolithe modulaire Spring Boot en tire des alertes poussées en direct aux soigneurs.',
-    tags: 'Java 21, Spring Boot, NestJS, MQTT, TimescaleDB, Angular et ArchUnit.',
-  },
   {
     title: 'LetsGoBiking',
     icons: ['cs', 'dotnet'],

@@ -3,7 +3,7 @@ import PixelebrateFlow from './PixelebrateFlow.astro';
 import SectionHeading from './SectionHeading.astro';
 import Showcase from './Showcase.astro';
 import TechIcon from './TechIcon.astro';
-import { atlas, pixelebrate, schoolProjects } from '../data/projects';
+import { atlas, pixelebrate, sanctuaire, schoolProjects } from '../data/projects';
 ---
 
 <section id="projets" class="section" data-nav-section="projets">
@@ -13,11 +13,12 @@ import { atlas, pixelebrate, schoolProjects } from '../data/projects';
     <Showcase project={atlas} />
 
     <Showcase project={pixelebrate}>
-      <span slot="actions" class="private">Code sur demande</span>
       <PixelebrateFlow />
     </Showcase>
 
     <h3 class="school-title">Projets d’école</h3>
+    <Showcase project={sanctuaire} />
+
     <ul class="school">
       {
         schoolProjects.map((project) => (
@@ -45,17 +46,15 @@ import { atlas, pixelebrate, schoolProjects } from '../data/projects';
 </section>
 
 <style>
-  .private {
-    font-weight: 500;
-    font-size: 15px;
-    color: var(--ink-2);
-  }
-
   .school-title {
     margin: 72px 0 20px;
     font-weight: 600;
     font-size: 24px;
     letter-spacing: -0.02em;
+  }
+
+  .school {
+    margin-top: 48px;
   }
 
   .school li {

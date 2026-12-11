@@ -31,17 +31,25 @@ const shots = await Promise.all(
 
 <div class="showcase" data-showcase style={`--ratio:${w} / ${h}`}>
   <div class="card" data-magnet-zone>
-    <a class="shot" href={project.url} data-cursor="play" data-shot data-base={main.src} aria-label={project.ctaLabel}>
-      <img class="shot-img" src={main.src} alt="" width="1400" height={Math.round((1400 * h) / w)} loading="lazy" decoding="async" />
-    </a>
+    {
+      project.url ? (
+        <a class="shot" href={project.url} data-cursor="play" data-shot data-base={main.src} aria-label={project.ctaLabel}>
+          <img class="shot-img" src={main.src} alt="" width="1400" height={Math.round((1400 * h) / w)} loading="lazy" decoding="async" />
+        </a>
+      ) : (
+        <div class="shot" data-shot data-base={main.src}>
+          <img class="shot-img" src={main.src} alt={`Capture de ${project.title}`} width="1400" height={Math.round((1400 * h) / w)} loading="lazy" decoding="async" />
+        </div>
+      )
+    }
     <div>
       <p class="kicker">{project.kicker}</p>
       <h3>{project.title}</h3>
       {project.paragraphs.map((text) => <p set:html={text} />)}
       <p class="tags">{project.tags}</p>
       <div class="actions">
-        <a class="btn" href={project.url} data-magnet>{project.cta}</a>
-        <slot name="actions" />
+        {project.url && <a class="btn" href={project.url} data-magnet>{project.cta}</a>}
+        {project.note && <span class="note">{project.note}</span>}
       </div>
     </div>
   </div>
@@ -133,6 +141,12 @@ const shots = await Promise.all(
     align-items: center;
     gap: 12px 20px;
     margin-top: 28px;
+  }
+
+  .note {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink-2);
   }
 
   .thumbs {
