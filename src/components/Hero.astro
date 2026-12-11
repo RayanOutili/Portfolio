@@ -64,7 +64,6 @@ const tiles = [
           class="tile"
           href={`#projet-${project.id}`}
           data-intro
-         
           style={`--tile:${project.colors.bg};--tile-ink:${project.colors.ink}`}
         >
           <span class="tile-title">{project.title}</span>
@@ -77,22 +76,13 @@ const tiles = [
 </section>
 
 <style>
-  /* l'aplat bleu s'arrête au milieu des tuiles */
   .hero {
-    --highlight: #1f273a;
     padding: 44px 0 0;
-    background: linear-gradient(var(--hero) calc(100% - 150px), var(--bg) 0);
-    color: #fff;
   }
 
   .availability {
     font-weight: 500;
     font-size: 17px;
-  }
-
-  .availability .hl {
-    padding: 0.1em 0.3em;
-    background-size: 100% 100%;
   }
 
   .name {
@@ -121,7 +111,8 @@ const tiles = [
   /* l'aplat derrière back-end se déroule au chargement */
   .plate {
     padding: 0 0.2em 0.04em;
-    background: linear-gradient(var(--highlight), var(--highlight)) no-repeat 0 0 / 100% 100%;
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 100% 100%;
+    color: var(--on-accent);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
@@ -130,28 +121,15 @@ const tiles = [
     max-width: 620px;
     margin-top: 18px;
     font-size: 18px;
+    color: var(--ink-2);
   }
 
   .actions {
-    --btn: #fff;
-    --btn-ink: #1f273a;
-    --btn-hover: #fff;
-    --btn-shadow: #1f273a;
-    --btn-2: transparent;
-    --btn-2-border: #fff;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
     margin-top: 28px;
-  }
-
-  .actions .btn-2 {
-    color: #fff;
-  }
-
-  .hero :focus-visible {
-    outline-color: #fff;
   }
 
   .links {
@@ -180,6 +158,7 @@ const tiles = [
     padding: 24px 28px;
     border-radius: 8px;
     background: var(--navy);
+    color: var(--navy-ink);
   }
 
   .now h2 {
@@ -235,9 +214,19 @@ const tiles = [
     padding: 18px 0 0 18px;
     overflow: hidden;
     border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      background 0.35s,
+      color 0.35s;
+  }
+
+  /* la couleur du projet n'arrive qu'au survol */
+  .tile:hover,
+  .tile:focus-visible {
     background: var(--tile);
     color: var(--tile-ink);
-    text-decoration: none;
   }
 
   .tile-title {

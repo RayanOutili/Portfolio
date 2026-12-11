@@ -50,11 +50,21 @@ export const initScenes = () => {
   });
 
   onScroll((h) => {
+    // d'abord toutes les mesures car changer une scène ne déplace pas les autres
+    scenes.forEach(({ el }, i) => {
+      const next = scenes[i + 1]?.el;
+      if (!next) return;
+      if (next.getBoundingClientRect().top <= HEADER) el.classList.add('passed');
+      else if (el.previousElementSibling!.getBoundingClientRect().top >= Math.min(HEADER, h - el.offsetHeight))
+        el.classList.remove('passed');
+    });
+
     scenes.forEach((scene, i) => {
       const top = scene.el.getBoundingClientRect().top;
       const next = scenes[i + 1]?.el.getBoundingClientRect().top ?? Infinity;
 
-      const covered = clamp((h - next) / (h - HEADER));
+      const passed = scene.el.classList.contains('passed');
+      const covered = passed ? 0 : clamp((h - next) / (h - HEADER));
       scene.inner.style.transform = covered ? `scale(${1 - covered * 0.07})` : '';
       scene.inner.style.setProperty('--cover', String(covered * 0.45));
 

@@ -60,6 +60,11 @@ a {
   border-radius: 2px;
 }
 
+/* la page ne défile pas derrière une fenêtre ouverte */
+.is-locked {
+  overflow: hidden;
+}
+
 /* aucun contour après un clic à la souris */
 :focus:not(:focus-visible) {
   outline: none;

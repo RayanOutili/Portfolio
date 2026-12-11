@@ -2,150 +2,66 @@ import { gsap } from 'gsap';
 import { scenarios } from '../data/pixelebrate-flow';
 import { $, $$, reducedMotion } from './dom';
 
-// le schéma de Pixelebrate fait voyager un message à chaque étape et avance seul quand il est à l'écran
+// la fenêtre d'architecture où chaque étape fait voyager un message sur le schéma
 export const initFlow = () => {
-  const root = $('[data-flow]');
-  if (!root) return;
+  const dialog = $<HTMLDialogElement>('[data-flow]');
+  const opener = $('[data-flow-open]');
+  if (!dialog || !opener) return;
 
-  const trail = $<SVGPathElement>('[data-trail]', root);
-  const packet = $<SVGGElement>('[data-packet]', root);
-  const count = $('[data-count]', root);
-  const message = $('[data-message]', root);
-  const text = $('[data-text]', root);
-  const payload = $('[data-payload]', root);
-  const progress = $('[data-progress]', root);
-  const toggle = $<HTMLButtonElement>('[data-toggle]', root);
-  if (!trail || !packet || !count || !message || !text || !payload || !progress || !toggle) return;
-
-  const tabs = $$<HTMLButtonElement>('[data-scenario]', root);
-  const boxes = $$<SVGGElement>('[data-box]', root);
-
-  let scenario = 0;
-  let step = 0;
-  let playing = false;
-  let visible = false;
+  const trail = $<SVGPathElement>('[data-trail]', dialog)!;
+  const packet = $<SVGGElement>('[data-packet]', dialog)!;
+  const boxes = $$<SVGGElement>('[data-box]', dialog);
+  const tabs = $$('[data-scenario]', dialog);
+  const lists = $$('[data-steps]', dialog);
   let travel: gsap.core.Timeline | null = null;
-  let timer: gsap.core.Tween | null = null;
 
   const place = (length: number) => {
     const point = trail.getPointAtLength(length);
     packet.setAttribute('transform', `translate(${point.x} ${point.y})`);
   };
 
-  const drawProgress = () => {
-    const total = scenarios[scenario].steps.length;
-    while (progress.children.length < total) progress.append(document.createElement('span'));
-    while (progress.children.length > total) progress.lastElementChild?.remove();
-    [...progress.children].forEach((bar, i) => bar.classList.toggle('done', i <= step));
-  };
+  const show = (scenario: number, index: number) => {
+    const step = scenarios[scenario].steps[index];
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === scenario)));
+    lists.forEach((list, i) => (list.hidden = i !== scenario));
+    $$('[data-step]', lists[scenario]).forEach((button, i) => {
+      button.setAttribute('aria-expanded', String(i === index));
+      (button.nextElementSibling as HTMLElement).hidden = i !== index;
+    });
+    boxes.forEach((box) => box.classList.toggle('is-active', step.boxes.includes(box.dataset.box ?? '')));
 
-  const schedule = () => {
-    timer?.kill();
-    if (!playing || !visible) return;
-    // on laisse le temps de lire la phrase avant de passer à la suite
-    const words = scenarios[scenario].steps[step].text.split(' ').length;
-    timer = gsap.delayedCall(1.6 + words * 0.22, () => go(1, true));
-  };
-
-  const render = (animate: boolean) => {
-    const current = scenarios[scenario].steps[step];
-    const total = scenarios[scenario].steps.length;
-
-    count.textContent = `Étape ${step + 1} sur ${total}`;
-    message.textContent = current.message;
-    text.textContent = current.text;
-    payload.textContent = current.payload;
-    tabs.forEach((tab, i) => tab.setAttribute('aria-selected', String(i === scenario)));
-    boxes.forEach((box) => box.classList.toggle('is-active', current.boxes.includes(box.dataset.box ?? '')));
-    drawProgress();
-
-    trail.setAttribute('d', `M${current.path.map((p) => p.join(' ')).join(' L')}`);
+    trail.setAttribute('d', `M${step.path.map((p) => p.join(' ')).join(' L')}`);
     const length = trail.getTotalLength();
     travel?.kill();
-
-    if (!animate || reducedMotion()) {
+    if (reducedMotion()) {
       gsap.set(trail, { clearProps: 'strokeDasharray,strokeDashoffset' });
       place(length);
-      schedule();
       return;
     }
 
     // le message part du premier service et le trait se dessine derrière lui
     const state = { at: 0 };
-    const duration = Math.min(0.5 + length / 260, 1.6);
+    const move = { duration: Math.min(0.5 + length / 260, 1.4), ease: 'power2.inOut' };
     gsap.set(trail, { strokeDasharray: length, strokeDashoffset: length });
     place(0);
     travel = gsap
-      .timeline({ onComplete: schedule })
-      .to(trail, { strokeDashoffset: 0, duration, ease: 'power2.inOut' }, 0)
-      .to(state, { at: length, duration, ease: 'power2.inOut', onUpdate: () => place(state.at) }, 0);
-    gsap.fromTo(
-      [message, text, payload],
-      { opacity: 0, y: 6 },
-      { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out', clearProps: 'opacity,transform' },
-    );
+      .timeline()
+      .to(trail, { strokeDashoffset: 0, ...move }, 0)
+      .to(state, { at: length, ...move, onUpdate: () => place(state.at) }, 0);
   };
 
-  // à la fin d'un parcours la lecture automatique enchaîne sur le suivant
-  const go = (delta: number, auto = false) => {
-    const next = step + delta;
-    if (next >= scenarios[scenario].steps.length) {
-      if (!auto) return;
-      scenario = (scenario + 1) % scenarios.length;
-      step = 0;
-    } else if (next < 0) {
-      return;
-    } else {
-      step = next;
-    }
-    render(true);
-  };
-
-  const setPlaying = (on: boolean) => {
-    playing = on;
-    toggle.textContent = on ? 'Mettre en pause' : 'Lecture automatique';
-    toggle.setAttribute('aria-pressed', String(on));
-    if (on) schedule();
-    else timer?.kill();
-  };
-
-  tabs.forEach((tab, i) =>
-    tab.addEventListener('click', () => {
-      scenario = i;
-      step = 0;
-      render(true);
-    }),
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i, 0)));
+  lists.forEach((list, i) =>
+    $$('[data-step]', list).forEach((button, j) => button.addEventListener('click', () => show(i, j))),
   );
 
-  // un clic sur précédent ou suivant veut dire qu'on lit à son rythme
-  $('[data-prev]', root)?.addEventListener('click', () => {
-    setPlaying(false);
-    go(-1);
+  opener.addEventListener('click', () => {
+    dialog.showModal();
+    document.documentElement.classList.add('is-locked');
+    show(0, 0);
   });
-  $('[data-next]', root)?.addEventListener('click', () => {
-    setPlaying(false);
-    go(1);
-  });
-  toggle.addEventListener('click', () => {
-    setPlaying(!playing);
-    if (playing) go(1, true);
-  });
-
-  let started = false;
-  new IntersectionObserver(
-    ([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !started) {
-        started = true;
-        if (!reducedMotion()) setPlaying(true);
-        render(true);
-        return;
-      }
-      if (visible) schedule();
-      else timer?.kill();
-    },
-    { threshold: 0.45 },
-  ).observe(root);
-
-  render(false);
+  $('[data-close]', dialog)?.addEventListener('click', () => dialog.close());
+  // un clic à côté de la fenêtre la ferme aussi
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  dialog.addEventListener('close', () => document.documentElement.classList.remove('is-locked'));
 };

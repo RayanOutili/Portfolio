@@ -14,6 +14,7 @@ import { atlas, pixelebrate, sanctuaire, schoolProjects, stackTrace, vigile } fr
   <div class="scenes">
     <Showcase project={atlas} />
     <Showcase project={pixelebrate} flip>
+      <button slot="action" type="button" class="btn-2 stack" data-flow-open>Voir l’architecture</button>
       <PixelebrateFlow />
     </Showcase>
     <Showcase project={vigile} />
@@ -50,6 +51,12 @@ import { atlas, pixelebrate, sanctuaire, schoolProjects, stackTrace, vigile } fr
 </section>
 
 <style>
+  .stack {
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
   .school-title {
     margin: 112px 0 32px;
     font-weight: 600;

@@ -84,6 +84,7 @@ const vars = [
                 </a>
               )
             }
+            <slot name="action" />
             {project.note && <span class="note">{project.note}</span>}
           </div>
         </div>
@@ -118,6 +119,12 @@ const vars = [
   .anchor {
     display: block;
     scroll-margin-top: 72px;
+  }
+
+  /* une fois recouverte la scène reprend sa place normale pour qu'on remonte sans effet */
+  .scene.passed {
+    position: relative;
+    top: auto;
   }
 
   /* une scène plus haute que l'écran défile jusqu'en bas avant de se fixer */
