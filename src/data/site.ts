@@ -27,8 +27,9 @@ export type NowItem = { when: string; title: string; detail?: string; thumb?: bo
 
 export const now: NowItem[] = [
   {
-    when: 'Depuis février 2026',
-    title: 'PRO BTP Groupe, concepteur développeur',
+    when: 'Depuis septembre 2024',
+    title: 'Alternance chez PRO BTP Groupe',
+    detail: 'Trois ans, développeur full-stack puis concepteur développeur.',
   },
   {
     when: 'Dernière année',
