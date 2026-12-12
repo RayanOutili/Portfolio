@@ -1,5 +1,5 @@
 ---
-// un projet prend tout l'écran dans ses propres couleurs et recouvre le précédent
+// un projet prend tout l'écran dans ses propres couleurs
 import type { ImageMetadata } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import type { Showcase } from '../data/projects';
@@ -51,12 +51,14 @@ const vars = [
 ].join(';');
 ---
 
-<span class="anchor" id={`projet-${project.id}`}></span>
-<article class="scene" data-scene data-showcase data-magnet-zone style={vars} aria-labelledby={`titre-${project.id}`}>
-  <div class="inner" data-scene-inner>
+<article id={`projet-${project.id}`} class="scene" data-scene data-showcase data-magnet-zone style={vars} aria-labelledby={`titre-${project.id}`}>
+  <div class="inner">
     <div class="content">
       <p class="kicker">{project.kicker}</p>
-      <h3 id={`titre-${project.id}`} data-scene-title>{project.title}</h3>
+      <div class="title">
+        <h3 id={`titre-${project.id}`} data-scene-title>{project.title}</h3>
+        {project.mascot && <img class="mascot" src={`/mascottes/${project.id}.svg`} alt="" data-scene-mascot />}
+      </div>
 
       <div class:list={['grid', { flip }]}>
         <div class="stage" data-scene-stage>
@@ -116,43 +118,16 @@ const vars = [
 </article>
 
 <style>
-  .anchor {
-    display: block;
-    scroll-margin-top: 72px;
-  }
-
-  /* une fois recouverte la scène reprend sa place normale pour qu'on remonte sans effet */
-  .scene.passed {
-    position: relative;
-    top: auto;
-  }
-
-  /* une scène plus haute que l'écran défile jusqu'en bas avant de se fixer */
   .scene {
-    position: sticky;
-    top: min(72px, calc(100svh - var(--scene-h, 0px)));
     overflow: clip;
-    background: #0b0b0f;
+    background: var(--bg);
     color: var(--ink);
   }
 
   .inner {
-    position: relative;
     display: grid;
     align-items: center;
     min-height: calc(100svh - 72px);
-    background: var(--bg);
-    transform-origin: 50% 100%;
-  }
-
-  /* le voile assombrit la scène quand la suivante passe dessus */
-  .inner::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: #000;
-    opacity: var(--cover, 0);
-    pointer-events: none;
   }
 
   .content {
@@ -168,10 +143,25 @@ const vars = [
     color: var(--accent);
   }
 
-  h3 {
+  /* la mascotte suit la taille du nom comme un logo */
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 0.16em;
     margin: 0 0 clamp(16px, 2.4svh, 28px) -0.05em;
-    font-weight: 600;
     font-size: clamp(54px, min(13.4vw, 19svh), 220px);
+  }
+
+  .mascot {
+    flex: none;
+    width: auto;
+    height: 0.8em;
+    transform-origin: 50% 100%;
+  }
+
+  h3 {
+    font-weight: 600;
+    font-size: 1em;
     line-height: 1.1;
     letter-spacing: -0.055em;
     white-space: nowrap;
@@ -192,7 +182,6 @@ const vars = [
 
   .stage {
     grid-area: stage;
-    will-change: transform;
   }
 
   .shot {
@@ -328,8 +317,8 @@ const vars = [
       font-size: 14px;
     }
 
-    h3 {
-      font-size: 15.6vw;
+    .title {
+      font-size: 12.8vw;
     }
 
     .stage {

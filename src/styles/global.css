@@ -15,6 +15,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
@@ -165,7 +166,6 @@ a {
 
 .section {
   padding-top: 160px;
-  scroll-margin-top: 72px;
 }
 
 /* chaque lettre monte depuis un masque qui coupe ce qui dépasse */

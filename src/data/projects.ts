@@ -7,6 +7,8 @@ export type Colors = { bg: string; ink: string; accent: string; surface: string;
 
 export type Showcase = {
   id: string;
+  // le dessin est dans public/mascottes sous le nom du projet
+  mascot?: boolean;
   title: string;
   // une phrase courte pour la tuile de l'accueil
   pitch: string;
@@ -28,6 +30,7 @@ export type Showcase = {
 
 export const atlas: Showcase = {
   id: "atlas",
+  mascot: true,
   title: "Atlas Party",
   pitch: "Le jeu de géographie pour les soirées",
   colors: { bg: "#fbe3d6", ink: "#17162b", accent: "#b83a12", surface: "#f6d2bf", rule: "#e3b49c" },
@@ -72,6 +75,7 @@ export const atlas: Showcase = {
 
 export const pixelebrate: Showcase = {
   id: "pixelebrate",
+  mascot: true,
   title: "Pixelebrate",
   pitch: "L’album photo rempli par les invités",
   colors: { bg: "#0b0b0f", ink: "#ffffff", accent: "#c6ff2e", surface: "#19191f", rule: "#3a3a45" },
@@ -116,6 +120,7 @@ export const pixelebrate: Showcase = {
 
 export const vigile: Showcase = {
   id: "vigile",
+  mascot: true,
   title: "Vigile",
   pitch: "Le tableau de bord d’un petit serveur",
   colors: { bg: "#f7eccb", ink: "#0d0e10", accent: "#7a5b00", surface: "#f0dfa9", rule: "#d9c27a" },
@@ -154,6 +159,7 @@ export const vigile: Showcase = {
 
 export const stackTrace: Showcase = {
   id: "stack-trace",
+  mascot: true,
   title: "Stack Trace",
   pitch: "L’entraînement aux entretiens techniques",
   colors: { bg: "#f8e1ec", ink: "#1a2238", accent: "#a3286a", surface: "#f1cbdd", rule: "#dda9c2" },
@@ -196,6 +202,7 @@ export const stackTrace: Showcase = {
 
 export const sanctuaire: Showcase = {
   id: "sanctuaire",
+  mascot: true,
   title: "Sanctuaire",
   pitch: "Le suivi d’un refuge d’animaux",
   colors: { bg: "#0b2b3b", ink: "#f3f8fa", accent: "#f5b921", surface: "#12394d", rule: "#2d566b" },
