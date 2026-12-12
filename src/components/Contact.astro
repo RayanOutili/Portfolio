@@ -14,7 +14,7 @@ import { site } from '../data/site';
         <p>N’hésitez pas à me contacter.</p>
         <div class="row"><span>Mail</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
         <div class="row"><span>LinkedIn</span><a href={site.linkedin}>linkedin.com/in/rayan-outili</a></div>
-        <div class="row"><span>CV</span><a href={site.cv} download>Télécharger le CV en PDF</a></div>
+        <div class="row"><span>CV</span>{site.cv ? <a href={site.cv} download>Télécharger le CV en PDF</a> : <p class="soon">Bientôt disponible</p>}</div>
       </div>
 
       <form class="form" action={site.formAction} method="post" data-ajax={site.formAjax} data-contact-form>
@@ -117,6 +117,11 @@ import { site } from '../data/site';
     font-size: 17px;
     text-decoration: none;
     overflow-wrap: anywhere;
+  }
+
+  .soon {
+    font-size: 17px;
+    color: var(--ink-2);
   }
 
   .row a:hover {

@@ -128,8 +128,17 @@ a {
   color: var(--ink);
 }
 
+.btn:disabled,
+.btn:disabled:hover {
+  translate: none;
+  box-shadow: none;
+  background: var(--rule);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
 /* le bouton remonte avec une ombre dure puis s'écrase au clic */
-.btn:hover,
+.btn:not(:disabled):hover,
 .btn-2:hover {
   translate: 0 -2px;
   box-shadow: 0 4px 0 var(--btn-shadow);

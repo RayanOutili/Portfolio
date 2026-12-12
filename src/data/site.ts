@@ -8,7 +8,8 @@ export const site = {
   email: 'rayan.outili@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rayan-outili',
   github: 'https://github.com/RayanOUTILI',
-  cv: '/cv-rayan-outili.pdf',
+  // le bouton reste gris tant que le pdf n'est pas dans public
+  cv: null as string | null,
   formAction: 'https://formsubmit.co/rayan.outili@gmail.com',
   formAjax: 'https://formsubmit.co/ajax/rayan.outili@gmail.com',
 };
