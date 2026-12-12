@@ -39,4 +39,13 @@ export const skillRows: SkillRow[] = [
       { icon: 'linux', label: 'Linux' },
     ],
   },
+  {
+    title: 'Agents IA',
+    items: [
+      { icon: 'claudecode', label: 'Claude Code' },
+      { icon: 'copilot', label: 'GitHub Copilot' },
+      { icon: 'openspec', label: 'OpenSpec' },
+      { icon: 'mcp', label: 'MCP' },
+    ],
+  },
 ];

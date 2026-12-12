@@ -2,9 +2,9 @@
 
 export const site = {
   name: 'Rayan Outili',
-  title: 'Rayan Outili, ingénieur logiciel back-end',
+  title: 'Rayan Outili, ingénieur logiciel full-stack',
   description:
-    'Élève ingénieur logiciel à Polytech Nice Sophia, en alternance chez PRO BTP. Je conçois des API et des services back-end en Java et Spring Boot, et je cherche un CDI à partir de septembre 2027.',
+    'Élève ingénieur logiciel à Polytech Nice Sophia, en alternance chez PRO BTP. Je développe en full-stack avec Java, Spring Boot et Angular, et je cherche un CDI à partir de septembre 2027.',
   email: 'rayan.outili@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rayan-outili',
   github: 'https://github.com/RayanOUTILI',
