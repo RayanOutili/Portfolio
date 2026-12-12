@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { $, $$, onScroll, reducedMotion, splitLetters } from './dom';
+import { $, $$, onScroll, reducedMotion } from './dom';
 
 // les missions d'une expérience se déplient en douceur
 export const initExperiences = () => {
@@ -99,22 +99,18 @@ const initShowcase = (showcase: HTMLElement) => {
   });
 };
 
-// le bloc contact monte du bas puis le nom du pied de page glisse lettre par lettre
+// le bloc contact monte du bas
 export const initReveals = () => {
   const block = $('[data-contact]');
   const background = $('[data-contact-bg]');
   const inner = $('[data-contact-inner]');
-  const footerName = $('[data-footer-name]');
-  if (!block || !background || !inner || !footerName || reducedMotion()) return;
+  if (!block || !background || !inner || reducedMotion()) return;
 
-  const letters = splitLetters(footerName);
   gsap.set(background, { scaleY: 0 });
   // on garde le contenu focusable au clavier donc pas de visibility
   gsap.set(inner, { opacity: 0, y: 32 });
-  gsap.set(letters, { yPercent: 110 });
 
   let contactDone = false;
-  let footerDone = false;
 
   onScroll((h) => {
     if (!contactDone && block.getBoundingClientRect().top < h * 0.85) {
@@ -123,10 +119,6 @@ export const initReveals = () => {
         .timeline({ defaults: { ease: 'power3.out' } })
         .to(background, { scaleY: 1, duration: 0.6 })
         .to(inner, { opacity: 1, y: 0, duration: 0.6, clearProps: 'opacity,transform' }, '-=0.3');
-    }
-    if (contactDone && !footerDone && footerName.getBoundingClientRect().top < h * 0.95) {
-      footerDone = true;
-      gsap.to(letters, { yPercent: 0, stagger: 0.04, duration: 0.7, ease: 'power3.out', delay: 0.15 });
     }
   });
 };

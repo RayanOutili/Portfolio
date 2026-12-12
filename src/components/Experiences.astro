@@ -6,7 +6,7 @@ import { experiences } from '../data/experiences';
 
 <section id="experiences" class="section" data-nav-section="experiences">
   <div class="wrap">
-    <SectionHeading n={4} title="Expériences" />
+    <SectionHeading n={3} title="Expériences" />
     {
       experiences.map((exp) => {
         const missionIds = exp.roles.map((_, i) => `missions-${exp.id}-${i}`);

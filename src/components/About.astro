@@ -6,66 +6,64 @@ import { timeline } from '../data/about';
 <section id="apropos" class="section" data-nav-section="apropos">
   <div class="wrap">
     <SectionHeading n={1} title="À propos" />
-    <div class="about">
-      <div class="text">
-        <p>
-          Étudiant ingénieur logiciel, je m’intéresse surtout à la <span class="hl">conception d’architecture</span>,
-          avec les services REST, les microservices et la communication asynchrone.
-        </p>
-        <p>
-          Après un BUT Informatique terminé <span class="hl">major de promotion</span>, j’ai rejoint Polytech Nice
-          Sophia en alternance chez PRO BTP, où je conçois des services Spring Boot. J’ai aussi travaillé sur une
-          plateforme de provisioning télécom chez Monaco Telecom.
-        </p>
-        <p>
-          En dernière année, je suis la spécialité Sustainable Software Engineering et, en parallèle, un double diplôme
-          en management (Master MAE) à l’IAE Nice.
-        </p>
-      </div>
-      <ol class="timeline">
-        {
-          timeline.map((step) => (
-            <li>
-              <p class="years">{step.years}</p>
-              <h3>{step.title}</h3>
-              <p>
-                {step.detail}
-                {step.highlight && (
-                  <>
-                    {' '}
-                    <span class="hl">{step.highlight}</span>.
-                  </>
-                )}
-              </p>
-            </li>
-          ))
-        }
-      </ol>
+    <div class="text">
+      <p class="lead">
+        Étudiant ingénieur logiciel, je m’intéresse surtout à la <span class="hl">conception d’architecture</span>,
+        avec les services REST, les microservices et la communication asynchrone.
+      </p>
+      <p>
+        Je suis en alternance chez PRO BTP, où je conçois des services Spring Boot. J’ai aussi travaillé sur une
+        plateforme de provisioning télécom chez Monaco Telecom. En parallèle de ma dernière année d’ingénieur, je suis un
+        double diplôme en management.
+      </p>
     </div>
+    <ol class="timeline">
+      {
+        timeline.map((step) => (
+          <li>
+            <p class="years">{step.years}</p>
+            <h3>{step.title}</h3>
+            <p>
+              {step.detail}
+              {step.highlight && (
+                <>
+                  {' '}
+                  <span class="hl">{step.highlight}</span>.
+                </>
+              )}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>
 
 <style>
-  .about {
+  .text {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 96px;
-  }
-
-  .text p {
-    max-width: 440px;
-    margin-bottom: 22px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 32px 80px;
+    align-items: start;
     color: var(--ink-2);
   }
 
-  .timeline li {
-    margin-bottom: 24px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--rule);
+  .lead {
+    font-weight: 500;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    color: var(--ink);
   }
 
-  .timeline li:last-child {
-    border: 0;
+  /* les quatre étapes ont la même largeur et partagent le même trait */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 32px;
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
   }
 
   .years {
@@ -84,14 +82,25 @@ import { timeline } from '../data/about';
 
   .timeline li > p:last-child {
     margin-top: 6px;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--ink-2);
   }
 
   @media (max-width: 899px) {
-    .about {
-      grid-template-columns: 1fr;
-      gap: 48px;
+    .text {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .timeline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 48px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .timeline {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
     }
   }
 </style>

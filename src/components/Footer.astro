@@ -5,10 +5,9 @@ import { site } from '../data/site';
 
 <footer class="foot">
   <div class="wrap">
-    <p class="name" data-split data-footer-name>{site.name}</p>
     <div class="bottom">
       <a href="#top"><Icon name="arrow-up" size={12} />Retour en haut</a>
-      <small>Conçu dans Figma, codé avec Astro. 2027.</small>
+      <small>© {new Date().getFullYear()} {site.name}</small>
       <span class="icons">
         <a href={site.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a>
         <a href={site.github} aria-label="GitHub"><Icon name="github" /></a>
@@ -20,25 +19,11 @@ import { site } from '../data/site';
 <style>
   /* le pied de page prolonge le bloc marine du contact */
   .foot {
-    overflow: hidden;
+    position: relative;
+    /* un arrondi de pixel laissait une ligne claire entre les deux */
+    margin-top: -1px;
     background: var(--navy);
     color: var(--navy-ink-2);
-  }
-
-  .name {
-    margin-left: -0.05em;
-    padding-top: 64px;
-    font-weight: 600;
-    font-size: min(calc((100vw - 48px) * 0.1655), 192px);
-    line-height: 1;
-    letter-spacing: -0.05em;
-    color: var(--navy-accent);
-    white-space: nowrap;
-  }
-
-  .name :global(.mask) {
-    padding-bottom: 0.24em;
-    margin-bottom: -0.24em;
   }
 
   .bottom {
@@ -46,7 +31,8 @@ import { site } from '../data/site';
     flex-wrap: wrap;
     align-items: center;
     gap: 16px 40px;
-    padding: 28px 0 40px;
+    padding: 20px 0;
+    border-top: 1px solid var(--navy-rule);
   }
 
   a {
@@ -79,16 +65,8 @@ import { site } from '../data/site';
   }
 
   @media (max-width: 599px) {
-    .name {
-      padding-top: 40px;
-    }
-
-    .bottom {
-      padding: 20px 0 32px;
-    }
-
     .icons {
-      margin-left: 0;
+      margin-left: -12px;
     }
   }
 </style>

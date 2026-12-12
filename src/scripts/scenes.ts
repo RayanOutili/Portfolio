@@ -28,8 +28,8 @@ export const initScenes = () => {
       const target = e.target as HTMLElement;
       const next = scenes[i + 1]?.el;
       if (!next || !target.matches(':focus-visible')) return;
-      // on passe après le défilement du navigateur sinon il annule le nôtre
-      setTimeout(() => {
+      const settle = () => {
+        if (document.activeElement !== target) return;
         const box = target.getBoundingClientRect();
         if (box.top >= HEADER && next.getBoundingClientRect().top >= box.bottom) return;
         const start = el.previousElementSibling!.getBoundingClientRect().top + scrollY;
@@ -38,7 +38,9 @@ export const initScenes = () => {
         const limit = Math.max(-HEADER, el.offsetHeight - innerHeight);
         const offset = Math.min(limit, Math.max(-HEADER, inside - innerHeight / 2));
         scrollTo({ top: start + offset, behavior: 'instant' });
-      }, 50);
+      };
+      // le navigateur défile en douceur alors on revérifie quand il a fini
+      [50, 400, 900].forEach((delay) => setTimeout(settle, delay));
     }),
   );
 

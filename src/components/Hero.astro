@@ -49,7 +49,7 @@ const tiles = [
             <div class="now-item">
               <p class="when">{item.when}</p>
               <p class="title">{item.title}</p>
-              <p class="detail">{item.detail}</p>
+              {item.detail && <p class="detail">{item.detail}</p>}
             </div>
           ))
         }

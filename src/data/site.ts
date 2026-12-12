@@ -22,18 +22,22 @@ export const navLinks: NavLink[] = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export type NowItem = { when: string; title: string; detail: string; thumb?: boolean };
+export type NowItem = { when: string; title: string; detail?: string; thumb?: boolean };
 
 export const now: NowItem[] = [
   {
     when: 'Depuis février 2026',
     title: 'PRO BTP Groupe, concepteur développeur',
-    detail: 'Un service Spring Boot pour le tiers payant santé.',
   },
   {
     when: 'Dernière année',
     title: 'Polytech Nice Sophia',
     detail: 'Spécialité Sustainable Software Engineering.',
+  },
+  {
+    when: 'En double diplôme',
+    title: 'Master MAE à l’IAE Nice',
+    detail: 'Management et administration des entreprises.',
   },
   {
     when: 'Projet personnel en ligne',
