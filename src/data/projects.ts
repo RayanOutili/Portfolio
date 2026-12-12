@@ -18,13 +18,18 @@ export type Showcase = {
   url?: string;
   cta?: string;
   ctaLabel?: string;
+  // le lien vers le code quand il est public
+  repo?: string;
   note?: string;
   tags: string;
   // la grande image et le format commun à toutes les captures
   main: string;
   mainCaption: string;
   ratio: [number, number];
+  // ce que fait le produit en mots simples
   paragraphs: string[];
+  // la partie technique s'ouvre avec le bouton en savoir plus
+  details: string[];
   captures: Capture[];
 };
 
@@ -43,9 +48,12 @@ export const atlas: Showcase = {
   mainCaption: "La télé affiche la partie, les téléphones servent de manette.",
   ratio: [1400, 715],
   paragraphs: [
-    "Jeu de soirée multijoueur sur la géographie. La télé affiche la partie et les téléphones servent de manette.",
-    "On y trouve 11 mini-jeux pour 2 à 8 joueurs par partie, et le serveur a tenu <strong>600 joueurs en même temps</strong> au test de charge.",
-    "Un serveur qui fait autorité, un acteur par salon et un moteur de jeu pur qu’on peut rejouer, le tout sur un serveur à 1 processeur.",
+    "Un jeu de géographie pour les soirées entre amis. La télé affiche la partie et chacun joue depuis son téléphone.",
+    "Il y a 11 mini-jeux, de 2 à 8 joueurs par partie.",
+  ],
+  details: [
+    "Le serveur fait autorité et les téléphones ne font qu’envoyer les réponses. Chaque salon est géré par son propre acteur, et le moteur de jeu est assez pur pour qu’on puisse rejouer une partie à l’identique.",
+    "Le tout tourne sur un serveur à un seul processeur, qui a tenu <strong>600 joueurs en même temps</strong> au test de charge.",
   ],
   captures: [
     {
@@ -89,9 +97,12 @@ export const pixelebrate: Showcase = {
   mainCaption: "L’espace de l’organisateur, où il masque une photo ou la marque en coup de cœur.",
   ratio: [16, 9],
   paragraphs: [
-    "L’album photo partagé d’un mariage, d’un anniversaire ou d’une remise de diplômes. Les invités scannent un QR code et envoient leurs photos depuis le navigateur, sans rien installer, et elles arrivent en direct sur le grand écran.",
-    "L’organisateur modère et choisit ses coups de cœur, un <strong>film souvenir se monte tout seul</strong> à la fin et l’album se télécharge en une archive.",
-    "Cinq services qui ne se parlent que par messages, une outbox avec confirmation du broker et une saga d’effacement qui délivre un reçu à l’invité.",
+    "L’album photo d’un mariage ou d’un anniversaire, rempli par les invités. Ils scannent un QR code, envoient leurs photos sans rien installer, et elles arrivent en direct sur le grand écran.",
+    "À la fin, l’organisateur récupère l’album complet et un film souvenir monté tout seul.",
+  ],
+  details: [
+    "Cinq services qui ne se parlent que par messages, avec une <strong>outbox</strong> qui attend la confirmation du broker.",
+    "Quand un invité demande l’effacement de ses photos, une <strong>saga</strong> le mène à bien dans chaque service puis lui délivre un reçu. Le film est monté par FFmpeg.",
   ],
   captures: [
     {
@@ -131,9 +142,13 @@ export const vigile: Showcase = {
   mainCaption: "La vue d’ensemble, sur des sites de démonstration.",
   ratio: [16, 10],
   paragraphs: [
-    "Le tableau de bord de ceux qui hébergent plusieurs sites sur un petit serveur. D’un coup d’œil on voit quel site répond, lequel consomme la mémoire et ce qui arrive à échéance, le tout décrit dans un seul fichier de configuration.",
-    "Chaque site est sondé à travers le proxy comme un vrai visiteur puis croisé avec ses conteneurs Docker, pour faire la différence entre <strong>un site tombé et un login qui répond à sa place</strong>. Des widgets affichent les chiffres de chaque projet depuis une URL, un fichier ou une base PostgreSQL en lecture seule.",
-    "Il peut aussi servir de login commun devant les autres sites, et seul un petit conteneur isolé lit le socket Docker. Des <strong>skills et des agents Claude Code</strong> livrés avec le dépôt aident à ajouter un site ou à écrire un widget en quelques minutes.",
+    "Le tableau de bord de ceux qui hébergent plusieurs sites sur un petit serveur. On voit d’un coup d’œil quel site répond, lequel consomme la mémoire et ce qui arrive à échéance.",
+    "Des widgets affichent aussi les chiffres de chaque projet, comme les commandes d’une boutique.",
+  ],
+  details: [
+    "Chaque site est sondé à travers le proxy comme un vrai visiteur puis croisé avec ses conteneurs Docker, pour faire la différence entre <strong>un site tombé et un login qui répond à sa place</strong>. Les sites sont décrits dans un seul fichier de configuration.",
+    "Les widgets lisent une URL, un fichier ou une base PostgreSQL en lecture seule.",
+    "Vigile peut aussi servir de login commun devant les autres sites, et seul un petit conteneur isolé lit le socket Docker. Des skills et des agents Claude Code livrés avec le dépôt aident à ajouter un site ou à écrire un widget.",
   ],
   captures: [
     {
@@ -170,9 +185,13 @@ export const stackTrace: Showcase = {
   mainCaption: "La séance du jour, sur l’ordinateur et le téléphone.",
   ratio: [16, 10],
   paragraphs: [
-    "Une appli pour préparer ses entretiens techniques en réactivant tout le programme d’un ingénieur logiciel. Dix minutes par jour, des bugs à trouver, du code à relire et des notions à expliquer à voix haute, et la révision espacée choisit ce qui revient.",
+    "Une appli pour préparer ses entretiens techniques, dix minutes par jour. On y cherche des bugs, on relit du code et on explique des notions à voix haute.",
+    "L’appli choisit elle-même les questions à revoir, sur l’ordinateur comme sur le téléphone.",
+  ],
+  details: [
     "Pas d’IA pour corriger. Une notion se termine par des points clés à cocher et <strong>chacun des 177 exercices est prouvé avant d’entrer dans l’appli</strong>. Le bug doit faire échouer ses tests JUnit avec le vrai Java et le vrai Spring, le bon correctif doit les faire passer et tous les autres doivent échouer.",
-    "Une PWA installable qui marche hors ligne avec un service worker écrit à la main, et un petit serveur Node sans framework qui fusionne la progression du PC et du téléphone.",
+    "Les questions reviennent par révision espacée.",
+    "C’est une PWA installable qui marche hors ligne avec un service worker écrit à la main. Un petit serveur Node sans framework fusionne la progression du PC et du téléphone.",
   ],
   captures: [
     {
@@ -207,15 +226,18 @@ export const sanctuaire: Showcase = {
   pitch: "Le suivi d’un refuge d’animaux",
   colors: { bg: "#0b2b3b", ink: "#f3f8fa", accent: "#f5b921", surface: "#12394d", rule: "#2d566b" },
   kicker: "Projet d’école à Polytech Nice Sophia, en équipe de trois",
-  note: "Code bientôt public",
+  repo: "https://github.com/RayanOutili/pns-si5-ial-sanctuaire",
   tags: "Java 21, Spring Boot, NestJS, MQTT, TimescaleDB, Angular et ArchUnit.",
   main: "soigneur",
   mainCaption: "L’espace du soigneur, avec les alertes à traiter.",
   ratio: [16, 10],
   paragraphs: [
-    "Le suivi d’un refuge de réhabilitation animalière, des capteurs des enclos jusqu’aux écrans de l’équipe. Le soigneur, le vétérinaire et la direction ont chacun leur espace, et Hulotte la chouette résume l’état du refuge.",
+    "Le suivi d’un refuge qui soigne des animaux sauvages. Des capteurs surveillent les enclos et l’équipe est prévenue en direct quand quelque chose ne va pas.",
+    "Le soigneur, le vétérinaire et la direction ont chacun leur espace, et Hulotte la chouette résume l’état du refuge.",
+  ],
+  details: [
     "Sept modèles de capteurs simulés publient en MQTT, chacun au format de son fabricant. Une télémétrie NestJS les traduit, les vérifie et les republie par une <strong>outbox</strong>.",
-    "Le backend est un monolithe modulaire Spring Boot découpé en bounded contexts, dont <strong>sept règles ArchUnit</strong> vérifient les frontières à chaque build. Les alertes arrivent en direct sur les écrans.",
+    "Le backend est un monolithe modulaire Spring Boot découpé en bounded contexts, dont <strong>sept règles ArchUnit</strong> vérifient les frontières à chaque build.",
   ],
   captures: [
     {

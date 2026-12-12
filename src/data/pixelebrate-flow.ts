@@ -235,7 +235,7 @@ const scenarios: Scenario[] = [
 export const pixelebrateFlow: Flow = {
   id: 'pixelebrate',
   title: 'L’architecture de Pixelebrate',
-  intro: 'Cinq services qui ne se parlent que par messages. Cliquez sur une étape pour voir qui parle à qui.',
+  intro: 'Cliquez sur une étape pour voir qui parle à qui.',
   label: 'Schéma des services de Pixelebrate',
   viewBox: '-6 -6 612 436',
   boxes,

@@ -1,5 +1,4 @@
 ---
-import ArchitectureFlow from './ArchitectureFlow.astro';
 import SectionHeading from './SectionHeading.astro';
 import Showcase from './Showcase.astro';
 import TechIcon from './TechIcon.astro';
@@ -15,16 +14,10 @@ import { sanctuaireFlow } from '../data/sanctuaire-flow';
 
   <div class="scenes">
     <Showcase project={atlas} />
-    <Showcase project={pixelebrate} flip>
-      <button slot="action" type="button" class="btn-2 stack" data-flow-open="pixelebrate">Voir l’architecture</button>
-      <ArchitectureFlow flow={pixelebrateFlow} />
-    </Showcase>
+    <Showcase project={pixelebrate} flow={pixelebrateFlow} flip />
     <Showcase project={vigile} />
     <Showcase project={stackTrace} flip />
-    <Showcase project={sanctuaire}>
-      <button slot="action" type="button" class="btn-2 stack" data-flow-open="sanctuaire">Voir l’architecture</button>
-      <ArchitectureFlow flow={sanctuaireFlow} />
-    </Showcase>
+    <Showcase project={sanctuaire} flow={sanctuaireFlow} />
   </div>
 
   <div class="wrap">
@@ -56,12 +49,6 @@ import { sanctuaireFlow } from '../data/sanctuaire-flow';
 </section>
 
 <style>
-  .stack {
-    color: inherit;
-    font-family: inherit;
-    cursor: pointer;
-  }
-
   .school-title {
     margin: 112px 0 32px;
     font-weight: 600;

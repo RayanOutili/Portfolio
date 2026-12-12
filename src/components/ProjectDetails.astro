@@ -1,0 +1,150 @@
+---
+// la partie technique d'un projet s'ouvre à la demande dans une fenêtre
+import ArchitectureFlow from './ArchitectureFlow.astro';
+import type { Flow } from '../data/flow';
+import type { Showcase } from '../data/projects';
+
+interface Props {
+  project: Showcase;
+  flow?: Flow;
+}
+
+const { project, flow } = Astro.props;
+---
+
+<dialog class:list={['details', { wide: flow }]} data-details={project.id} aria-labelledby={`details-${project.id}`}>
+  <div class="sheet">
+    <header>
+      <h4 id={`details-${project.id}`}>{project.title}, côté technique</h4>
+      <button type="button" class="btn-2" data-close>Fermer</button>
+    </header>
+
+    <div class="scroll" data-details-body>
+      <div class="text">
+        {project.details.map((text) => <p set:html={text} />)}
+      </div>
+      {flow && <ArchitectureFlow flow={flow} />}
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .details {
+    width: min(720px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .details.wide {
+    width: min(1180px, calc(100vw - 32px));
+  }
+
+  .details::backdrop {
+    background: rgb(0 0 0 / 0.72);
+  }
+
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 34px);
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 32px 16px;
+  }
+
+  h4 {
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  header .btn-2 {
+    flex: none;
+  }
+
+  .scroll {
+    min-height: 0;
+    padding: 0 32px 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .text {
+    max-width: 680px;
+  }
+
+  .text p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .text p + p {
+    margin-top: 12px;
+  }
+
+  .text :global(strong) {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* avec un schéma la fenêtre est large donc le texte passe en colonnes */
+  .wide .text {
+    display: flex;
+    gap: 40px;
+    max-width: none;
+  }
+
+  .wide .text p {
+    flex: 1;
+    margin: 0;
+  }
+
+  @media (max-width: 899px) {
+    header {
+      gap: 12px;
+      padding: 16px 16px 12px;
+    }
+
+    h4 {
+      font-size: 20px;
+    }
+
+    .scroll {
+      padding: 0 16px 24px;
+    }
+
+    .wide .text {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .details,
+    .details.wide {
+      width: calc(100vw - 16px);
+      max-height: calc(100dvh - 16px);
+    }
+
+    .sheet {
+      max-height: calc(100dvh - 18px);
+    }
+
+    .text p {
+      font-size: 15px;
+    }
+  }
+</style>

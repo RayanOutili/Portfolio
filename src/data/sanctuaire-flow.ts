@@ -19,7 +19,7 @@ const registreEmqx: Point[] = [[210, 324], [192, 324], [192, 148]];
 export const sanctuaireFlow: Flow = {
   id: 'sanctuaire',
   title: 'L’architecture de Sanctuaire',
-  intro: 'La télémétrie traduit les capteurs, le backend en tire des alertes. Cliquez sur une étape pour suivre le message.',
+  intro: 'Cliquez sur une étape pour suivre le message.',
   label: 'Schéma des services de Sanctuaire',
   viewBox: '-6 -6 624 460',
   boxes: [

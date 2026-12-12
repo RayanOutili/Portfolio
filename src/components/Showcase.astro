@@ -2,15 +2,19 @@
 // un projet prend tout l'écran dans ses propres couleurs
 import type { ImageMetadata } from 'astro';
 import { Image, getImage } from 'astro:assets';
+import ProjectDetails from './ProjectDetails.astro';
+import type { Flow } from '../data/flow';
 import type { Showcase } from '../data/projects';
 
 interface Props {
   project: Showcase;
+  // le schéma animé quand le projet en a un
+  flow?: Flow;
   // une scène sur deux met l'image à droite
   flip?: boolean;
 }
 
-const { project, flip = false } = Astro.props;
+const { project, flow, flip = false } = Astro.props;
 const { colors } = project;
 const [w, h] = project.ratio;
 const height = Math.round((1600 * h) / w);
@@ -86,7 +90,14 @@ const vars = [
                 </a>
               )
             }
-            <slot name="action" />
+            <button class="btn-2" type="button" data-details-open={project.id}>En savoir plus</button>
+            {
+              project.repo && (
+                <a class="link-2" href={project.repo} aria-label={`Voir le code de ${project.title}`}>
+                  Voir le code
+                </a>
+              )
+            }
             {project.note && <span class="note">{project.note}</span>}
           </div>
         </div>
@@ -112,7 +123,7 @@ const vars = [
         </div>
       </div>
 
-      <slot />
+      <ProjectDetails project={project} flow={flow} />
     </div>
   </div>
 </article>

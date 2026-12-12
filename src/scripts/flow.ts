@@ -4,17 +4,16 @@ import { sanctuaireFlow } from '../data/sanctuaire-flow';
 import type { Flow } from '../data/flow';
 import { $, $$, reducedMotion } from './dom';
 
-// la fenêtre d'architecture où chaque étape fait voyager un message sur le schéma
+// le schéma d'architecture où chaque étape fait voyager un message sur le schéma
 const initOne = ({ id, scenarios }: Flow) => {
-  const dialog = $<HTMLDialogElement>(`[data-flow="${id}"]`);
-  const opener = $(`[data-flow-open="${id}"]`);
-  if (!dialog || !opener) return;
+  const root = $(`[data-flow="${id}"]`);
+  if (!root) return;
 
-  const trail = $<SVGPathElement>('[data-trail]', dialog)!;
-  const packet = $<SVGGElement>('[data-packet]', dialog)!;
-  const boxes = $$<SVGGElement>('[data-box]', dialog);
-  const tabs = $$('[data-scenario]', dialog);
-  const lists = $$('[data-steps]', dialog);
+  const trail = $<SVGPathElement>('[data-trail]', root)!;
+  const packet = $<SVGGElement>('[data-packet]', root)!;
+  const boxes = $$<SVGGElement>('[data-box]', root);
+  const tabs = $$('[data-scenario]', root);
+  const lists = $$('[data-steps]', root);
   let travel: gsap.core.Timeline | null = null;
 
   const place = (length: number) => {
@@ -57,15 +56,8 @@ const initOne = ({ id, scenarios }: Flow) => {
     $$('[data-step]', list).forEach((button, j) => button.addEventListener('click', () => show(i, j))),
   );
 
-  opener.addEventListener('click', () => {
-    dialog.showModal();
-    document.documentElement.classList.add('is-locked');
-    show(0, 0);
-  });
-  $('[data-close]', dialog)?.addEventListener('click', () => dialog.close());
-  // un clic à côté de la fenêtre la ferme aussi
-  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
-  dialog.addEventListener('close', () => document.documentElement.classList.remove('is-locked'));
+  // le premier message part à chaque ouverture de la fenêtre
+  $(`[data-details-open="${id}"]`)?.addEventListener('click', () => show(0, 0));
 };
 
 export const initFlow = () => [pixelebrateFlow, sanctuaireFlow].forEach(initOne);
