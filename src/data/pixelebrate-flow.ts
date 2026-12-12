@@ -1,26 +1,23 @@
+import { back, type Box, type Flow, type Point, type Scenario } from './flow';
+
 // le schéma de Pixelebrate et les messages qu'on y fait circuler
 
-export type Box = { id: string; name: string; sub: string; x: number; y: number; w: number; code?: boolean };
-export type Point = [number, number];
-
-export const BOX_H = 56;
-
-export const boxes: Box[] = [
+const boxes: Box[] = [
   { id: 'tel', name: 'Téléphone', sub: 'page invité', x: 0, y: 0, w: 180 },
   { id: 'ecran', name: 'Grand écran', sub: 'mur en direct', x: 210, y: 0, w: 180 },
   { id: 'orga', name: 'Organisateur', sub: 'espace et album', x: 420, y: 0, w: 180 },
   { id: 'caddy', name: 'Caddy', sub: 'HTTPS et routage', x: 0, y: 92, w: 600 },
-  { id: 'ingest', name: 'ingest', sub: 'TypeScript, Fastify', x: 0, y: 184, w: 180, code: true },
-  { id: 'live', name: 'live', sub: 'TypeScript, Fastify', x: 210, y: 184, w: 180, code: true },
-  { id: 'events', name: 'events', sub: 'Java 21, Spring Boot', x: 420, y: 184, w: 180, code: true },
+  { id: 'ingest', name: 'ingest', sub: 'TypeScript, Fastify', x: 0, y: 184, w: 180 },
+  { id: 'live', name: 'live', sub: 'TypeScript, Fastify', x: 210, y: 184, w: 180 },
+  { id: 'events', name: 'events', sub: 'Java 21, Spring Boot', x: 420, y: 184, w: 180 },
   { id: 'mq', name: 'RabbitMQ', sub: 'exchange pixelebrate', x: 0, y: 276, w: 390 },
   { id: 'pg', name: 'PostgreSQL', sub: 'la base d’events', x: 420, y: 276, w: 180 },
-  { id: 'processing', name: 'processing', sub: 'Python, Pillow', x: 0, y: 368, w: 180, code: true },
-  { id: 'film', name: 'film', sub: 'Python, FFmpeg', x: 210, y: 368, w: 180, code: true },
+  { id: 'processing', name: 'processing', sub: 'Python, Pillow', x: 0, y: 368, w: 180 },
+  { id: 'film', name: 'film', sub: 'Python, FFmpeg', x: 210, y: 368, w: 180 },
 ];
 
 // les liaisons fixes dessinées sous les messages
-export const links: Point[][] = [
+const links: Point[][] = [
   [[90, 56], [90, 92]],
   [[300, 56], [300, 92]],
   [[510, 56], [510, 92]],
@@ -35,8 +32,6 @@ export const links: Point[][] = [
   [[300, 332], [300, 368]],
 ];
 
-const back = (path: Point[]) => [...path].reverse();
-
 const telIngest: Point[] = [[90, 56], [90, 184]];
 const telEvents: Point[] = [[90, 56], [90, 74], [510, 74], [510, 184]];
 const orgaEvents: Point[] = [[510, 56], [510, 184]];
@@ -48,17 +43,7 @@ const liveEcran: Point[] = [[300, 184], [300, 56]];
 const eventsMq: Point[] = [[440, 240], [440, 258], [360, 258], [360, 276]];
 const eventsPg: Point[] = [[510, 240], [510, 276]];
 
-export type Step = {
-  path: Point[];
-  boxes: string[];
-  message: string;
-  text: string;
-  payload: string;
-};
-
-export type Scenario = { id: string; title: string; steps: Step[] };
-
-export const scenarios: Scenario[] = [
+const scenarios: Scenario[] = [
   {
     id: 'photo',
     title: 'Une photo arrive',
@@ -246,3 +231,14 @@ export const scenarios: Scenario[] = [
     ],
   },
 ];
+
+export const pixelebrateFlow: Flow = {
+  id: 'pixelebrate',
+  title: 'L’architecture de Pixelebrate',
+  intro: 'Cinq services qui ne se parlent que par messages. Cliquez sur une étape pour voir qui parle à qui.',
+  label: 'Schéma des services de Pixelebrate',
+  viewBox: '-6 -6 612 436',
+  boxes,
+  links,
+  scenarios,
+};

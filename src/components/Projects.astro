@@ -1,9 +1,11 @@
 ---
-import PixelebrateFlow from './PixelebrateFlow.astro';
+import ArchitectureFlow from './ArchitectureFlow.astro';
 import SectionHeading from './SectionHeading.astro';
 import Showcase from './Showcase.astro';
 import TechIcon from './TechIcon.astro';
+import { pixelebrateFlow } from '../data/pixelebrate-flow';
 import { atlas, pixelebrate, sanctuaire, schoolProjects, stackTrace, vigile } from '../data/projects';
+import { sanctuaireFlow } from '../data/sanctuaire-flow';
 ---
 
 <section id="projets" class="section" data-nav-section="projets">
@@ -14,12 +16,15 @@ import { atlas, pixelebrate, sanctuaire, schoolProjects, stackTrace, vigile } fr
   <div class="scenes">
     <Showcase project={atlas} />
     <Showcase project={pixelebrate} flip>
-      <button slot="action" type="button" class="btn-2 stack" data-flow-open>Voir l’architecture</button>
-      <PixelebrateFlow />
+      <button slot="action" type="button" class="btn-2 stack" data-flow-open="pixelebrate">Voir l’architecture</button>
+      <ArchitectureFlow flow={pixelebrateFlow} />
     </Showcase>
     <Showcase project={vigile} />
     <Showcase project={stackTrace} flip />
-    <Showcase project={sanctuaire} />
+    <Showcase project={sanctuaire}>
+      <button slot="action" type="button" class="btn-2 stack" data-flow-open="sanctuaire">Voir l’architecture</button>
+      <ArchitectureFlow flow={sanctuaireFlow} />
+    </Showcase>
   </div>
 
   <div class="wrap">

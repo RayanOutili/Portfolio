@@ -1,11 +1,13 @@
 import { gsap } from 'gsap';
-import { scenarios } from '../data/pixelebrate-flow';
+import { pixelebrateFlow } from '../data/pixelebrate-flow';
+import { sanctuaireFlow } from '../data/sanctuaire-flow';
+import type { Flow } from '../data/flow';
 import { $, $$, reducedMotion } from './dom';
 
 // la fenêtre d'architecture où chaque étape fait voyager un message sur le schéma
-export const initFlow = () => {
-  const dialog = $<HTMLDialogElement>('[data-flow]');
-  const opener = $('[data-flow-open]');
+const initOne = ({ id, scenarios }: Flow) => {
+  const dialog = $<HTMLDialogElement>(`[data-flow="${id}"]`);
+  const opener = $(`[data-flow-open="${id}"]`);
   if (!dialog || !opener) return;
 
   const trail = $<SVGPathElement>('[data-trail]', dialog)!;
@@ -65,3 +67,5 @@ export const initFlow = () => {
   dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
   dialog.addEventListener('close', () => document.documentElement.classList.remove('is-locked'));
 };
+
+export const initFlow = () => [pixelebrateFlow, sanctuaireFlow].forEach(initOne);

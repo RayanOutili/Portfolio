@@ -1,18 +1,24 @@
 ---
-// l'architecture de Pixelebrate s'ouvre à la demande dans une fenêtre
-import { BOX_H, boxes, links, scenarios } from '../data/pixelebrate-flow';
+// l'architecture d'un projet s'ouvre à la demande dans une fenêtre
+import { BOX_H, type Flow } from '../data/flow';
 
+interface Props {
+  flow: Flow;
+}
+
+const { flow } = Astro.props;
+const { boxes, frames = [], links, scenarios } = flow;
 const step = scenarios[0].steps[0];
 const nameOf = (id: string) => boxes.find((box) => box.id === id)!.name;
 const line = (points: [number, number][]) => `M${points.map((p) => p.join(' ')).join(' L')}`;
 ---
 
-<dialog class="flow" data-flow aria-labelledby="flow-title">
+<dialog class="flow" data-flow={flow.id} aria-labelledby={`flow-title-${flow.id}`}>
   <div class="sheet">
     <header>
       <div>
-        <h4 id="flow-title">L’architecture de Pixelebrate</h4>
-        <p>Cinq services qui ne se parlent que par messages. Cliquez sur une étape pour voir qui parle à qui.</p>
+        <h4 id={`flow-title-${flow.id}`}>{flow.title}</h4>
+        <p>{flow.intro}</p>
       </div>
       <button type="button" class="btn-2" data-close>Fermer</button>
     </header>
@@ -28,10 +34,20 @@ const line = (points: [number, number][]) => `M${points.map((p) => p.join(' ')).
     </div>
 
     <div class="body">
-      <svg class="diagram" viewBox="-6 -6 612 436" role="img" aria-label="Schéma des services de Pixelebrate">
+      <svg class="diagram" viewBox={flow.viewBox} role="img" aria-label={flow.label}>
         <g class="links">
           {links.map((points) => <path d={line(points)} />)}
         </g>
+        {
+          frames.map((frame) => (
+            <g class="frame">
+              <rect x={frame.x} y={frame.y} width={frame.w} height={frame.h} rx="6" />
+              <text x={frame.labelX} y={frame.y + 22}>
+                {frame.label}
+              </text>
+            </g>
+          ))
+        }
         <path class="trail" d={line(step.path)} data-trail />
         {
           boxes.map((box) => (
@@ -174,6 +190,19 @@ const line = (points: [number, number][]) => `M${points.map((p) => p.join(' ')).
     stroke: var(--ink);
     stroke-width: 1.5;
     opacity: 0.3;
+  }
+
+  .frame rect {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    opacity: 0.45;
+  }
+
+  .frame text {
+    text-anchor: middle;
+    fill: var(--ink);
+    font: 600 15px Poppins, sans-serif;
   }
 
   .trail {
