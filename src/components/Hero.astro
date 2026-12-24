@@ -2,16 +2,14 @@
 import { Image } from 'astro:assets';
 import atlasImg from '../assets/projects/atlas/ecrans.png';
 import pixelImg from '../assets/projects/pixelebrate/moderation.jpg';
-import stackImg from '../assets/projects/stack-trace/ecrans.jpg';
-import vigileImg from '../assets/projects/vigile/apercu.jpg';
-import { atlas, pixelebrate, stackTrace, vigile } from '../data/projects';
+import sanctuaireImg from '../assets/projects/sanctuaire/soigneur.jpg';
+import { atlas, pixelebrate, sanctuaire } from '../data/projects';
 import { now, site } from '../data/site';
 
 const tiles = [
   { project: atlas, image: atlasImg },
   { project: pixelebrate, image: pixelImg },
-  { project: vigile, image: vigileImg },
-  { project: stackTrace, image: stackImg },
+  { project: sanctuaire, image: sanctuaireImg },
 ];
 ---
 
@@ -57,7 +55,7 @@ const tiles = [
     </div>
   </div>
 
-  <nav class="wrap tiles" aria-label="Projets personnels">
+  <nav class="wrap tiles" aria-label="Projets">
     {
       tiles.map(({ project, image }) => (
         <a
@@ -201,7 +199,7 @@ const tiles = [
 
   .tiles {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
     margin-top: 44px;
   }
@@ -255,7 +253,7 @@ const tiles = [
     }
 
     .tiles {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .tile {
@@ -282,6 +280,7 @@ const tiles = [
     }
 
     .tiles {
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-top: 36px;
     }
@@ -289,6 +288,11 @@ const tiles = [
     .tile {
       height: 216px;
       padding: 14px 0 0 14px;
+    }
+
+    /* la troisième tuile prend toute la ligne */
+    .tile:last-child {
+      grid-column: 1 / -1;
     }
 
     .tile-title {
